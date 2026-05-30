@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNKNOWN BOTANICAL｜発注フォーム 2026 vol.6</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:    #1a1a18;
+    --paper:  #f5f2ec;
+    --moss:   #3d4a2e;
+    --stone:  #7a7568;
+    --cream:  #ede9df;
+    --accent: #5c7a3e;
+    --warn:   #8b4513;
+    --border: #c8c2b4;
+    --row-hover: #edeae2;
+    --checked-bg: #eef3e8;
+    --checked-border: #5c7a3e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  /* ===== HEADER ===== */
+  .site-header {
+    background: var(--moss);
+    color: #fff;
+    padding: 28px 40px 24px;
+    display: flex;
+    ali}
+function calcFigureTotal() {
+  return FIGURES_DETAIL.filter(f=>f.cat!=='\u30d4\u30c3\u30af').reduce((s,f)=>s+(figQtys[f.id]||0), 0);
+}
+function calcFigureSubtotal() {
+  return FIGURES_DETAIL.reduce((s,f)=>s+f.price*(figQtys[f.id]||0), 0);
+}
+
+gn-items: flex-end;
+    gap: 20px;
+    border-bottom: 3px solid var(--accent);
+  }
+  .brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    line-height: 1;
+  }
+  .brand-sub {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    opacity: 0.7;
+    margin-bottom: 3px;
+  }
+  .vol-badge {
+    margin-left: auto;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.78rem;
+    padding: 5px 14px;
+    letter-spacing: 0.12em;
+    border-radius: 2px;
+  }
+
+  /* ===== INFO BAND ===== */
+  .info-band {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 40px;
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    font-size: 0.92rem;
+    color: var(--stone);
+    letter-spacing: 0.03em;
+  }
+  .info-band strong { color: var(--ink); font-weight: 700; font-size: 0.95rem; }
+  .info-tip {
+    margin-left: auto;
+    background: #fff8e8;
+    border: 1px solid #d4b86a;
+    color: #7a5a00;
+    padding: 4px 12px;
+    border-radius: 2px;
+    font-size: 0.86rem;
+  }
+
+
+  /* ===== フィギュアカードグリッド ===== */
+  .fig-card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; padding:12px; background:#fff; border:1px solid var(--border); border-top:none; border-radius:0 0 4px 4px; }
+  .fig-card { border:1px solid var(--border); border-radius:4px; overflow:hidden; background:#fff; transition:box-shadow 0.15s; }
+  .fig-card.fig-has-qty { border-color:var(--green-light); box-shadow:0 0 0 2px rgba(92,122,62,0.2); }
+  .fig-card-img { width:100%; aspect-ratio:1; background:#f0ede8; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .fig-card-img img { width:100%; height:100%; object-fit:cover; }
+  .fig-card-body { padding:7px 9px 10px; }
+  .fig-card-name { font-size:0.82rem; font-weight:500; line-height:1.3; margin-bottom:2px; }
+  .fig-card-note { font-size:0.67rem; color:var(--stone); margin-bottom:2px; }
+  .fig-card-jan { font-size:0.64rem; color:#bbb; font-family:monospace; margin-bottom:5px; }
+  .fig-card-price { font-size:0.85rem; font-weight:600; color:var(--green); margin-bottom:6px; }
+  .fig-card-price span { font-size:0.66rem; color:#bbb; font-weight:400; }
+  .fig-qty-ctrl { display:flex; align-items:center; border:1px solid var(--border); border-radius:3px; overflow:hidden; }
+  .fig-qty-btn { width:26px; height:26px; background:var(--cream); border:none; cursor:pointer; font-size:0.95rem; color:var(--stone); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .fig-qty-btn:hover { background:#d8d2c8; }
+  .fig-qty-in { flex:1; border:none; text-align:center; font-size:0.85rem; font-family:inherit; height:26px; min-width:0; background:#fff; }
+  .fig-qty-in:focus { outline:none; background:#f8fbf4; }
+  .fig-card-sub { font-size:0.72rem; color:var(--green-light); font-weight:500; margin-top:4px; text-align:right; min-height:1em; }
+  .fig-cat-header { background:var(--green); color:#fff; padding:7px 14px; font-size:0.8rem; display:flex; justify-content:space-between; border-radius:4px 4px 0 0; margin-top:12px; }
+  .fig-cat-header:first-child { margin-top:0; }
+
+  /* ===== STORE INFO ===== */
+  .store-section {
+    max-width: 960px;
+    margin: 32px auto 0;
+    padding: 0 40px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.22em;
+    color: var(--stone);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+    margin-bottom: 16px;
+  }
+  .store-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+  .field-group { display: flex; flex-direction: column; gap: 4px; }
+  .field-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--stone);
+  }
+  .field-input {
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.88rem;
+    color: var(--ink);
+    border-radius: 2px;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .field-input:focus { border-color: var(--accent); }
+
+  /* ===== CATEGORY TABS ===== */
+  .category-nav {
+    max-width: 960px;
+    margin: 28px auto 0;
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid var(--border);
+  }
+  .cat-tab {
+    padding: 9px 18px;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    color: var(--stone);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .cat-tab:hover { color: var(--moss); }
+  .cat-tab.active {
+    color: var(--moss);
+    border-bottom-color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ===== PRODUCT TABLE ===== */
+  .products-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 40px 40px;
+  }
+  .category-block { display: none; }
+  .category-block.visible { display: block; }
+
+  .cat-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 20px 0 10px;
+  }
+  .cat-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--moss);
+    letter-spacing: 0.05em;
+  }
+  .cat-count { font-size: 0.75rem; color: var(--stone); }
+
+  .product-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+  }
+  .product-table thead tr {
+    background: var(--moss);
+    color: #fff;
+  }
+  .product-table thead th {
+    padding: 9px 10px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-align: left;
+    font-size: 0.72rem;
+  }
+  .product-table thead th.num { text-align: center; }
+
+  .product-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.12s;
+    cursor: pointer;
+  }
+  .product-table tbody tr:hover { background: var(--row-hover); }
+  .product-table tbody tr.checked {
+    background: var(--checked-bg);
+    border-bottom-color: var(--checked-border);
+  }
+  .product-table td {
+    padding: 10px 10px;
+    vertical-align: middle;
+  }
+
+  /* チェックボックス列 */
+  .td-check { width: 36px; text-align: center; }
+  .td-check input[type="checkbox"] {
+    width: 16px; height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  /* 商品名 */
+  .td-name { min-width: 220px; }
+  .prod-name { font-weight: 400; color: var(--ink); }
+  .prod-desc {
+    font-size: 0.72rem;
+    color: var(--stone);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+  .prod-jan {
+    font-size: 0.88rem;
+    color: #555;
+    margin-top: 2px;
+    font-family: monospace;
+    letter-spacing: 0.05em;
+  }
+
+  /* 単位・価格 */
+  .td-unit { width: 70px; text-align: center; color: var(--stone); font-size: 0.78rem; }
+  .td-price { width: 90px; text-align: right; }
+  .td-msrp  { width: 90px; text-align: right; color: var(--stone); font-size: 0.78rem; }
+
+  /* 数量入力 */
+  .td-qty { width: 110px; text-align: center; }
+  .qty-wrap {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    justify-content: center;
+  }
+  .qty-btn {
+    width: 26px; height: 26px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--moss);
+    transition: background 0.1s;
+    user-select: none;
+  }
+  .qty-btn:hover { background: var(--border); }
+  .qty-input {
+    width: 44px;
+    text-align: center;
+    border: 1px solid var(--border);
+    padding: 4px 2px;
+    font-size: 0.9rem;
+    font-family: 'Noto Sans JP', sans-serif;
+    border-radius: 2px;
+    background: #fff;
+    color: var(--ink);
+    outline: none;
+  }
+  .qty-input:focus { border-color: var(--accent); }
+
+  /* 小計 */
+  .td-subtotal { width: 90px; text-align: right; color: var(--moss); font-weight: 500; }
+
+  /* 発注単位バッジ */
+  .unit-badge {
+    display: inline-block;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    color: var(--stone);
+    font-size: 0.66rem;
+    padding: 1px 5px;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+  }
+
+  /* ===== SUMMARY BAR ===== */
+  .summary-bar {
+    position: sticky;
+    bottom: 0;
+    background: var(--moss);
+    color: #fff;
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    z-index: 100;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+  }
+  .summary-item { font-size: 0.78rem; opacity: 0.8; }
+  .summary-item span { font-size: 1.1rem; font-weight: 500; opacity: 1; margin-left: 6px; }
+  .summary-item span.highlight { color: #b8d98a; font-size: 1.3rem; }
+  .shipping-note {
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .shipping-ok { background: #5c7a3e; color: #d4f0a0; }
+  .shipping-ng { background: #6b4020; color: #ffd4a0; }
+
+  .btn-confirm {
+    margin-left: auto;
+    background: #fff;
+    color: var(--moss);
+    border: none;
+    padding: 10px 28px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.15s;
+  }
+  .btn-confirm:hover { background: var(--accent); color: #fff; }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--paper);
+    width: 92%;
+    max-width: 680px;
+    max-height: 88vh;
+    overflow-y: auto;
+    border-radius: 4px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .modal-header {
+    background: var(--moss);
+    color: #fff;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky; top: 0;
+  }
+  .modal-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+  }
+  .modal-close {
+    margin-left: auto;
+    background: none; border: none;
+    color: #fff; font-size: 1.4rem;
+    cursor: pointer; opacity: 0.7;
+    line-height: 1;
+  }
+  .modal-body { padding: 24px; }
+
+  .order-preview {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .preview-header {
+    background: var(--cream);
+    padding: 10px 16px;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--stone);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  .preview-row {
+    display: flex;
+    padding: 9px 16px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.82rem;
+    gap: 12px;
+  }
+  .preview-row:last-child { border-bottom: none; }
+  .preview-name { flex: 1; color: var(--ink); }
+  .preview-qty { width: 60px; text-align: center; color: var(--stone); }
+  .preview-price { width: 80px; text-align: right; color: var(--moss); font-weight: 500; }
+
+  .preview-total {
+    background: #3d4a2e;
+    color: #ffffff;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    font-size: 0.85rem;
+    border-radius: 3px;
+    margin-bottom: 12px;
+  }
+  .preview-total .total-num { font-size: 1.1rem; font-weight: 500; }
+
+  .modal-notes {
+    font-size: 0.78rem;
+    color: var(--stone);
+    line-height: 1.8;
+    padding: 12px 16px;
+    background: #fffbf0;
+    border: 1px solid #e0d4a8;
+    border-radius: 3px;
+    margin-bottom: 20px;
+  }
+  .modal-notes p { margin-bottom: 4px; }
+
+  /* メール生成エリア */
+  .mail-area {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .mail-area-header {
+    background: var(--cream);
+    padding: 8px 16px;
+    font-size: 0.72rem;
+    color: var(--stone);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .mail-text {
+    padding: 12px 16px;
+    font-size: 0.8rem;
+    color: var(--ink);
+    line-height: 1.9;
+    white-space: pre-wrap;
+    font-family: 'Noto Sans JP', sans-serif;
+    min-height: 200px;
+    outline: none;
+    width: 100%;
+    border: none;
+    resize: vertical;
+    background: #fff;
+  }
+  .btn-copy {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 6px 16px;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    border-radius: 2px;
+    cursor: pointer;
+    margin-left: auto;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .btn-copy:hover { background: var(--moss); }
+  .btn-copy.copied { background: #888; }
+
+  .modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+  .btn-send-mail {
+    background: var(--moss);
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .btn-send-mail:hover { background: var(--accent); }
+  .btn-back {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--stone);
+    padding: 12px 20px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.88rem;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+
+  /* ===== NOTES SECTION ===== */
+  .notes-section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 40px 20px;
+  }
+  .notes-box {
+    background: #fffbf0;
+    border: 1px solid #e0d4a8;
+    border-left: 3px solid var(--warn);
+    padding: 14px 18px;
+    font-size: 0.78rem;
+    color: var(--stone);
+    line-height: 2;
+    border-radius: 2px;
+  }
+  .notes-box p { margin-bottom: 2px; }
+  .notes-box strong { color: var(--warn); }
+
+  @media (max-width: 680px) {
+    .site-header { padding: 20px; }
+    .store-section, .products-wrap, .notes-section { padding: 0 16px 20px; }
+    .store-grid { grid-template-columns: 1fr 1fr; }
+    .category-nav { padding: 0 16px; overflow-x: auto; }
+    .summary-bar { padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+    .td-msrp, .td-jan { display: none; }
+    .info-band { padding: 10px 16px; }
+  }
+
+  /* ===== 確認書（印刷用） ===== */
+  @media print {
+    body { background:#fff !important; }
+    body > *:not(#confirmDoc) { display:none !important; }
+    #confirmDoc { display:block !important; }
+    .cd-page { min-height:auto; width:100%; padding:10mm 15mm; }
+  }
+  #confirmDoc { display:none; }
+  .cd-page { width:210mm; min-height:280mm; margin:0 auto; padding:12mm 18mm; font-family:'Noto Sans JP',sans-serif; color:#1a1a18; font-size:10pt; }
+  .cd-title { font-size:18pt; font-weight:700; text-align:center; border-bottom:3px double #333; padding-bottom:8px; margin-bottom:16px; letter-spacing:0.3em; }
+  .cd-no { text-align:right; font-size:9pt; color:#555; margin-bottom:14px; }
+  .cd-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+  .cd-box { border:1px solid #ccc; padding:10px 12px; border-radius:2px; }
+  .cd-box-title { font-size:8pt; color:#888; margin-bottom:5px; letter-spacing:0.1em; }
+  .cd-box p { margin:1px 0; font-size:9pt; line-height:1.5; }
+  .cd-box .cd-name { font-size:11pt; font-weight:600; margin-bottom:3px; }
+  .cd-branch { display:inline-block; border:1px solid #333; padding:1px 8px; font-size:9pt; font-weight:600; margin-left:6px; }
+  .cd-stamp { position:absolute; top:12mm; right:18mm; width:55px; height:55px; border:2px solid #c00; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:8pt; color:#c00; }
+  .cd-table { width:100%; border-collapse:collapse; margin-bottom:14px; font-size:9pt; }
+  .cd-table th { background:#f5f5f0; border:1px solid #ccc; padding:5px 7px; font-weight:500; text-align:center; }
+  .cd-table td { border:1px solid #ccc; padding:4px 7px; }
+  .cd-table .r { text-align:right; }
+  .cd-table .c { text-align:center; }
+  .cd-totals { display:flex; justify-content:flex-end; margin-bottom:16px; }
+  .cd-total-box { width:260px; border:2px solid #333; }
+  .cd-total-row { display:flex; justify-content:space-between; padding:4px 10px; font-size:9.5pt; border-bottom:1px solid #ddd; }
+  .cd-total-row:last-child { border-bottom:none; background:#f5f5f0; font-weight:700; font-size:10.5pt; }
+  .cd-footer { border-top:1px solid #ccc; padding-top:10px; font-size:8pt; color:#888; text-align:center; line-height:1.5; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div>
+    <div class="brand-sub">ORDER FORM</div>
+    <div class="brand-name">UNKNOWN BOTANICAL</div>
+  </div>
+  <div class="vol-badge">2026 / vol.6</div>
+</header>
+
+<!-- INFO BAND -->
+<div class="info-band">
+  <div>通常商品：<strong>¥10,000以上→送料無料 / 未満→¥1,500</strong></div>
+  <div>フィギュア：<strong>50個以上→無料 / 30〜49個→¥430（30個未満は発注不可）</strong></div>
+  <div>価格：<strong>すべて税別</strong></div>
+  <div>発注単位あり：<strong>単位数の倍数でご入力ください</strong></div>
+  <div class="info-tip">✏️ チェックして数量を入れたら「発注内容を確認する」を押してください</div>
+  <div id="priceLoadStatus" style="font-size:0.78rem;color:#7a7568;margin-left:8px;align-self:center">価格読み込み中...</div>
+</div>
+
+<!-- STORE INFO -->
+<section class="store-section">
+  <div class="section-title">Store Information</div>
+  <div class="store-grid">
+
+    <div class="field-group">
+      <label class="field-label">店舗名 *</label>
+      <select class="field-input" id="storeName" onchange="onStoreSelect(); saveStoreInfo()">
+        <option value="">-- 店舗を選択してください --</option>
+      </select>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">担当者名 <span style="color:#c00000;font-weight:500">*必須</span></label>
+      <input class="field-input" id="staffName" type="text" placeholder="担当者のお名前（必須）" oninput="saveStoreInfo()"
+             oninput="this.style.borderColor=this.value?'#5c7a3e':'#c00000'">
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">希望納品日</label>
+      <input class="field-input" id="deliveryDate" type="date">
+      <div style="font-size:0.72rem;color:#7a7568;margin-top:4px;line-height:1.6">
+        ※ 指定なしの場合は最短発送（受注後1〜2日で出荷）<br>
+        ※ イベント等で長期不在の場合は追ってご連絡します
+      </div>
+    </div>
+
+    <div class="field-group" style="grid-column:1/-1">
+      <label class="field-label">売場名（自動）</label>
+      <input class="field-input" id="storeUriba" type="text" readonly
+             style="background:#f5f2ec;color:#7a7568;cursor:default" placeholder="店舗を選択すると自動入力">
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">電話番号（自動）</label>
+      <input class="field-input" id="storeTel" type="text" readonly
+             style="background:#f5f2ec;color:#7a7568;cursor:default" placeholder="自動入力">
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">FAX（自動）</label>
+      <input class="field-input" id="storeFax" type="text" readonly
+             style="background:#f5f2ec;color:#7a7568;cursor:default" placeholder="自動入力">
+    </div>
+
+    <div class="field-group" style="grid-column:1/-1">
+      <label class="field-label">住所（自動）</label>
+      <input class="field-input" id="storeAddress" type="text" readonly
+             style="background:#f5f2ec;color:#7a7568;cursor:default" placeholder="自動入力">
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">メールアドレス <span style="color:#c00000;font-weight:500">*必須</span></label>
+      <input class="field-input" id="storeEmail" type="email" placeholder="確認メール送信先（必須）" oninput="saveStoreInfo()"
+             style="border-color:#c8c2b4" oninput="this.style.borderColor=this.value?'#5c7a3e':'#c00000'">
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">備考</label>
+      <input class="field-input" id="storeNote" type="text" placeholder="特記事項があれば" oninput="saveStoreInfo()">
+    </div>
+
+  </div>
+</section>
+
+<!-- CATEGORY TABS -->
+<nav class="category-nav" id="catNav">
+  <div class="cat-tab active" data-cat="0">すべて</div>
+  <div class="cat-tab" data-cat="1">グラス・キット</div>
+  <div class="cat-tab" data-cat="2">ツール</div>
+  <div class="cat-tab" data-cat="3">ケア用品</div>
+  <div class="cat-tab" data-cat="4">ソイル・サンド</div>
+  <div class="cat-tab" data-cat="5">流木・石</div>
+  <div class="cat-tab" data-cat="6">フィギュア・完成品</div>
+  <div class="cat-tab" data-cat="7">シンテラリウム完成品</div>
+</nav>
+
+<!-- PRODUCTS -->
+<div class="products-wrap" id="productsWrap"></div>
+
+<!-- NOTES -->
+<section class="notes-section">
+  <div class="notes-box">
+    <p>📦 <strong>通常商品 送料：</strong>税別¥10,000以上→無料 / 未満→¥1,500別途</p>
+    <p>🌿 <strong>フィギュア 送料：</strong>50個以上→無料 / 30〜49個→¥430 / 30個未満は発注不可</p>
+    <p>💡 <strong>フィギュアと通常商品の送料は別計算です</strong></p>
+    <p>🏺 <strong>シンテラリウム：</strong>S(合計10個以上)＋M(5個以上)＋L(5個以上)アソートで送料無料 / 単独発注¥1,500 / 納期2週間〜1ヶ月</p>
+    <p>📅 <strong>納期：</strong>希望納品日の指定なし→最短発送（受注後1〜2日で出荷）／イベント等で長期不在の場合は追ってご連絡します</p>
+    <p>💬 ご不明点：有限会社ネイチャーフィールド 大阪営業所　担当：横江幸嗣　TEL：080-1426-1757</p>
+  </div>
+</section>
+
+<!-- SUMMARY BAR -->
+<div class="summary-bar" id="summaryBar">
+  <div class="summary-item">選択品目<span id="sumCount">0</span></div>
+  <div class="summary-item">小計（税抜）<span id="sumPrice" class="highlight">¥0</span></div>
+  <div class="shipping-note shipping-ng" id="shippingNote">送料別途</div>
+  <button class="btn-confirm" onclick="openModal()">発注内容を確認する →</button>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Order Confirmation</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="orderPreview"></div>
+      <div class="modal-notes" id="modalNotes"></div>
+      <div class="mail-area">
+        <div class="mail-area-header">
+          メール本文（コピーしてそのまま送信できます）
+          <button class="btn-copy" id="copyBtn" onclick="copyMail()">コピー</button>
+        </div>
+        <textarea class="mail-text" id="mailText" readonly></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-back" onclick="closeModal()">← 修正する</button>
+        <button class="btn-send-mail" onclick="sendMail()">📨　発注を送信する</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const figQtys = {}; // id → 数量（フィギュア専用）
+// ===== フィギュア全種データ（1個単位発注用）=====
+const FIGURES_DETAIL = [
+  {id:'pick_0',  jan:'4580829100502', cat:'ピック',      name:'ピック10P',              price:180, msrp:330,  note:'樹脂製ピック', img:'https://drive.google.com/thumbnail?id=1JHywEApCqzI1CiibVzofo0D_J3uiBvRC&sz=w400'},
+  {id:'f1_0',   jan:'4580829101158', cat:'フィギュア1',  name:'雌鹿/オジカ',            price:320, msrp:580,  note:'', img:'https://drive.google.com/thumbnail?id=1F2SihxeOn-ZuCH_Gk7J7l6yBM_glMWka&sz=w400'},
+  {id:'f1_1',   jan:'4580829101158', cat:'フィギュア1',  name:'牡鹿/メジカ',            price:320, msrp:580,  note:'', img:'https://drive.google.com/thumbnail?id=1JQ8cMX7NGY4hVsL6l9qoS-rdqCMK4PJs&sz=w400'},
+  {id:'f1_2',   jan:'4580829101158', cat:'フィギュア1',  name:'リス',                   price:320, msrp:580,  note:'', img:'https://drive.google.com/thumbnail?id=1Qf81V3STY-jWHTKjUQdAX5_Pau6n88hE&sz=w400'},
+  {id:'f1_3',   jan:'4580829101158', cat:'フィギュア1',  name:'ヒグマ 子供',            price:320, msrp:580,  note:'', img:'https://drive.google.com/thumbnail?id=1Xq1LSypEwfpHDfr0ZjdbP7fg1XBY6CTS&sz=w400'},
+  {id:'f2_0',   jan:'4580829100779', cat:'フィギュア2',  name:'ゴリラ',                 price:350, msrp:650,  note:'', img:'https://drive.google.com/thumbnail?id=1QO1DlyBpGXaYoDKGPE2Oec5nXFbilcNb&sz=w400'},
+  {id:'f2_1',   jan:'4580829100779', cat:'フィギュア2',  name:'鳥居フィギュア小（赤）', price:350, msrp:650,  note:'鳥居小サイズ', img:'https://drive.google.com/thumbnail?id=1-X9XlOVIi9rvzMrd1TIMdVoEadNo35Qw&sz=w400'},
+  {id:'f2_2',   jan:'4580829100779', cat:'フィギュア2',  name:'鳥居フィギュア小（ストーン）',price:350,msrp:650,note:'鳥居小サイズ', img:'https://drive.google.com/thumbnail?id=1-FhU-_gNjulHPXFmlBJ5sxU53NcgpFBy&sz=w400'},
+  {id:'f3_0',   jan:'4580829100786', cat:'フィギュア3',  name:'ウマ 茶色',              price:400, msrp:730,  note:'', img:'https://drive.google.com/thumbnail?id=1JvVQr18sOE8kxWoJb0-utzkL8dW0fbi6&sz=w400'},
+  {id:'f3_1',   jan:'4580829100786', cat:'フィギュア3',  name:'ウマ 黒色',              price:400, msrp:730,  note:'', img:'https://drive.google.com/thumbnail?id=1aTTZbSFtX5bmED-ZLpm0uRW-npNO9YkL&sz=w400'},
+  {id:'f3_2',   jan:'4580829100786', cat:'フィギュア3',  name:'犬',                     price:400, msrp:730,  note:'', img:'https://drive.google.com/thumbnail?id=1bwQGEAONX1uHT6sJf6iHE9V0aNH2n85C&sz=w400'},
+  {id:'f3_3',   jan:'4580829100786', cat:'フィギュア3',  name:'イノシシ',               price:400, msrp:730,  note:'', img:'https://drive.google.com/thumbnail?id=1mf5DOJ_QbCBocwEAHexUyIWSNgw4vUeD&sz=w400'},
+  {id:'f3_4',   jan:'4580829100786', cat:'フィギュア3',  name:'サソリ',                 price:400, msrp:730,  note:'漆黒のサソリ', img:'https://drive.google.com/thumbnail?id=1dwrgSkWx8S7B-Rvq0gMuh7rP6zBnyYhO&sz=w400'},
+  {id:'f3_5',   jan:'4580829100786', cat:'フィギュア3',  name:'トカゲ',                 price:400, msrp:730,  note:'', img:'https://drive.google.com/thumbnail?id=14IlAXdZAMDl2k3B8g0jS1lNE4uonteOe&sz=w400'},
+  {id:'f3_6',   jan:'4580829100786', cat:'フィギュア3',  name:'ヒョウモントカゲモドキ', price:400, msrp:730,  note:'', img:'https://drive.google.com/thumbnail?id=1xC8cHRiLrJFvzlSCWp-14yYovrlWrm2x&sz=w400'},
+  {id:'f3_7',   jan:'4580829100786', cat:'フィギュア3',  name:'牛',                     price:400, msrp:730,  note:'', img:'https://drive.google.com/thumbnail?id=1e7MScNTU1ZPwau9MKTsN974KLEE4rqvJ&sz=w400'},
+  {id:'f3_8',   jan:'4580829100786', cat:'フィギュア3',  name:'ネコ',                   price:400, msrp:730,  note:'', img:'https://drive.google.com/thumbnail?id=1y2SYcfAiReF0QwgbIsyitQZAKW3tRrTQ&sz=w400'},
+  {id:'f3_9',   jan:'4580829100786', cat:'フィギュア3',  name:'スズメ',                 price:400, msrp:730,  note:'', img:'https://drive.google.com/thumbnail?id=1L1C03hCbR0neCK6-Y8po2w6HGFB2bDvn&sz=w400'},
+  {id:'f3_10',  jan:'4580829100786', cat:'フィギュア3',  name:'文鳥',                   price:400, msrp:730,  note:'', img:'https://drive.google.com/thumbnail?id=1rKoPs1MejTdsYDv2chxoG5bAwvJaWyFS&sz=w400'},
+  {id:'f3_11',  jan:'4580829100786', cat:'フィギュア3',  name:'うさぎ',                 price:400, msrp:730,  note:'', img:'https://drive.google.com/thumbnail?id=1irThJxUil0WBILsdRQK-U_UY0XMD80Fy&sz=w400'},
+  {id:'f3_12',  jan:'4580829100786', cat:'フィギュア3',  name:'キツネ',                 price:400, msrp:730,  note:'', img:'https://drive.google.com/thumbnail?id=1Td2KhygzVszmwQZVdo5IcU6aW1vj_Vfh&sz=w400'},
+  {id:'f3_13',  jan:'4580829100786', cat:'フィギュア3',  name:'歩くキツネ',             price:400, msrp:730,  note:'', img:'https://drive.google.com/thumbnail?id=1Td2KhygzVszmwQZVdo5IcU6aW1vj_Vfh&sz=w400'},
+  {id:'f3_14',  jan:'4580829100786', cat:'フィギュア3',  name:'ヒグマ 威嚇A',           price:400, msrp:730,  note:'', img:'https://drive.google.com/thumbnail?id=1LIuqCjEz6spUBAWjOqP6Ed-T12tYWmPN&sz=w400'},
+  {id:'f3_16',  jan:'4580829100786', cat:'フィギュア3',  name:'ヒグマ 歩く',            price:400, msrp:730,  note:'', img:'https://drive.google.com/thumbnail?id=1udrITUAQcBWxg7KRmlzNSSXDKRPVNz_s&sz=w400'},
+  {id:'f3_17',  jan:'4580829100786', cat:'フィギュア3',  name:'ニホンザル',             price:400, msrp:730,  note:'', img:'https://drive.google.com/thumbnail?id=1ndEQ9m-XzVTbQQ-3bamrlMUMoTZ2RpYI&sz=w400'},
+  {id:'f3_18',  jan:'4580829100786', cat:'フィギュア3',  name:'大仏',                   price:400, msrp:730,  note:'', img:'https://drive.google.com/thumbnail?id=1Dwx07CEXchgMr4kJ_ZZqXY6KmpDMcQ3I&sz=w400'},
+  {id:'f3_19',  jan:'4580829100786', cat:'フィギュア3',  name:'鳥居フィギュア（赤）',   price:400, msrp:730,  note:'', img:'https://drive.google.com/thumbnail?id=1eNkLxDDeBbiPDwDIK7Y7TE1H8Hwge3Ka&sz=w400'},
+  {id:'f3_20',  jan:'4580829100786', cat:'フィギュア3',  name:'鳥居フィギュア（ストーン）',price:400,msrp:730, note:'', img:'https://drive.google.com/thumbnail?id=1-FhU-_gNjulHPXFmlBJ5sxU53NcgpFBy&sz=w400'},
+  {id:'f3_21',  jan:'4580829100786', cat:'フィギュア3',  name:'お地蔵さん（笠付き）',   price:400, msrp:730,  note:'', img:'https://drive.google.com/thumbnail?id=19oJM2FHBkhVhHWq6cTS1_as0aEQaoACM&sz=w400'},
+  {id:'f3_22',  jan:'4580829100786', cat:'フィギュア3',  name:'モアイ',                 price:400, msrp:730,  note:'リバイバルミニモアイ像', img:'https://drive.google.com/thumbnail?id=1qE-n4qBhCzlSXQn3DeelxlbxodFWUKI2&sz=w400'},
+  {id:'f3_23',  jan:'4580829100786', cat:'フィギュア3',  name:'走るモアイ',             price:400, msrp:730,  note:'リバイバルミニモアイ像', img:'https://drive.google.com/thumbnail?id=1zdY-JLh-HdawQZi5nIM7HTOdLjNp12xy&sz=w400'},
+  {id:'f3_24',  jan:'4580829100786', cat:'フィギュア3',  name:'古木橋 小',              price:400, msrp:730,  note:'橋の小タイプ', img:'https://drive.google.com/thumbnail?id=1DMiLxFNON54Qf9IGvFoKEHNuw8qJ3-M1&sz=w400'},
+  {id:'f4_0',   jan:'4580829100793', cat:'フィギュア4',  name:'古木橋 中',              price:450, msrp:820,  note:'橋の中タイプ', img:'https://drive.google.com/thumbnail?id=19TWL-ERoAV0hQp84KP1h7EnBMkTTPCWv&sz=w400'},
+  {id:'f5_0',   jan:'4580829100755', cat:'フィギュア5',  name:'ヤドクカエルA',          price:500, msrp:900,  note:'ヤドクガエル', img:'https://drive.google.com/thumbnail?id=1g3-EEA-PGF_gJTSRXxLGZCZqWeenj6eE&sz=w400'},
+  {id:'f5_1',   jan:'4580829100755', cat:'フィギュア5',  name:'ヤドクカエルB',          price:500, msrp:900,  note:'ヤドクガエル', img:'https://drive.google.com/thumbnail?id=1il5a7ks3QR_7eDPFVgHfJjGiyW8ngb09&sz=w400'},
+  {id:'f5_2',   jan:'4580829100755', cat:'フィギュア5',  name:'ヤドクカエルC',          price:500, msrp:900,  note:'ヤドクガエル', img:'https://drive.google.com/thumbnail?id=1uPFq5VdfWgL4Tb3Hmn1wbG5mRzYc49J1&sz=w400'},
+  {id:'f5_3',   jan:'4580829100755', cat:'フィギュア5',  name:'ヤドクカエルD',          price:500, msrp:900,  note:'ヤドクガエル', img:'https://drive.google.com/thumbnail?id=1M8IHUfkQ-DFq8fKoScT6Jh6bwxMpcBUm&sz=w400'},
+  {id:'f5_4',   jan:'4580829100755', cat:'フィギュア5',  name:'パンダ',                 price:500, msrp:900,  note:'竹をむしってるパンダ', img:'https://drive.google.com/thumbnail?id=1Em_DKg63lupZz8YNGNicK25jUVTbhmrV&sz=w400'},
+  {id:'f6_0',   jan:'4580829101165', cat:'フィギュア6',  name:'だるま',                 price:550, msrp:999,  note:'', img:'https://drive.google.com/thumbnail?id=1KirAx1sIhlWxITBMtjdmXZDI6mARdstX&sz=w400'},
+  {id:'f6_1',   jan:'4580829101165', cat:'フィギュア6',  name:'たぬき',                 price:550, msrp:999,  note:'信楽焼のたぬき', img:'https://drive.google.com/thumbnail?id=1VhRo70fxGKROYozLFhfwf9zEfu42nA_K&sz=w400'},
+  {id:'f6_2',   jan:'4580829101165', cat:'フィギュア6',  name:'きのこ',                 price:550, msrp:999,  note:'擬人化したきのこ', img:'https://drive.google.com/thumbnail?id=1w0p_Vwb4jBm-f-R57jFpH3D55eNYbvFh&sz=w400'},
+  {id:'f6_3',   jan:'4580829101165', cat:'フィギュア6',  name:'エゾシカ',               price:550, msrp:999,  note:'', img:'https://drive.google.com/thumbnail?id=1MfRJVkROx9ioii2hrPEQfZgI1LbYpd1e&sz=w400'},
+  {id:'f6_4',   jan:'4580829101165', cat:'フィギュア6',  name:'お稲荷',                 price:550, msrp:999,  note:'左右セット2個', img:'https://drive.google.com/thumbnail?id=1hPDnLUUQZ7hrq6FuWn9R1S2-qXIALb4b&sz=w400'},
+  {id:'f6_5',   jan:'4580829101165', cat:'フィギュア6',  name:'五重塔',                 price:550, msrp:999,  note:'建物シリーズ', img:'https://drive.google.com/thumbnail?id=1liEJTrTl68EZDrYwQhB5bA-JkvR47Twv&sz=w400'},
+  {id:'f6_6',   jan:'4580829101165', cat:'フィギュア6',  name:'五重塔 色なし',          price:550, msrp:999,  note:'建物シリーズ', img:'https://drive.google.com/thumbnail?id=1WBVtPeErzf24hj6ZPU-uzD2qHIgL6Q-p&sz=w400'},
+  {id:'f6_7',   jan:'4580829101165', cat:'フィギュア6',  name:'古木橋（はし）フィギュア',price:550,msrp:999,  note:'建物シリーズ', img:'https://drive.google.com/thumbnail?id=1-mtZv_KVpaSaWcNn30GQQG3QmM3uLJn3&sz=w400'},
+];
+// figQtys moved to top
+
+
+// ===== 店舗マスタ =====
+const STORE_MASTER = [
+  // ペット事業部
+  { dept:"ペット事業部", name:"本店",     uriba:"観賞魚・爬虫類",              tel:"045-541-4187", fax:"045-541-5711", address:"〒223-0057 横浜市港北区新羽町2582", branch:"22" },
+  { dept:"ペット事業部", name:"港北NT店", uriba:"観賞魚・爬虫類",              tel:"045-942-8080", fax:"045-942-0345", address:"〒224-0037 横浜市都筑区茅ヶ崎南2-1-1", branch:"22" },
+  { dept:"ペット事業部", name:"都筑店",   uriba:"アクア館（観賞魚）",           tel:"045-913-8333", fax:"045-913-6663", address:"〒224-0003 横浜市都筑区中川中央1-1-2", branch:"22" },
+  { dept:"ペット事業部", name:"中山店",   uriba:"犬猫生体・観賞魚・爬虫類",     tel:"022-719-2214", fax:"022-719-2213", address:"〒989-3207 宮城県仙台市青葉区中山台西1-1", branch:"22" },
+  { dept:"ペット事業部", name:"松森店",   uriba:"観賞魚・爬虫類",              tel:"022-375-0008", fax:"022-375-1286", address:"〒981-3111 宮城県仙台市泉区松森字太子堂56", branch:"22" },
+  { dept:"ペット事業部", name:"多摩本店", uriba:"鳥小・観賞魚・爬虫類・犬猫生体", tel:"042-670-2287", fax:"042-670-2253", address:"〒192-0363 八王子市別所2-37-1", branch:"22" },
+  // 園芸事業部
+  { dept:"園芸事業部", name:"本店",         uriba:"第一・第二園芸（インドア/アウトドア）", tel:"045-541-4187", fax:"045-541-5711", address:"〒223-0057 横浜市港北区新羽町2682", branch:"32" },
+  { dept:"園芸事業部", name:"港北NT店",     uriba:"園芸",                     tel:"045-942-9090", fax:"045-943-1090", address:"〒224-0037 横浜市都筑区茅ヶ崎南2-1-1", branch:"32" },
+  { dept:"園芸事業部", name:"多摩店",       uriba:"園芸",                     tel:"0426-70-4186", fax:"0426-70-4188", address:"〒192-0364 八王子市南大沢1-380 三井OPパーク", branch:"32" },
+  { dept:"園芸事業部", name:"トレッサ横浜店",uriba:"園芸",                     tel:"045-533-5133", fax:"045-489-3312", address:"〒222-0002 横浜市港北区綱島町700 南棟3F", branch:"32" },
+  { dept:"園芸事業部", name:"中山店",       uriba:"園芸（インドア/アウトドア）", tel:"022-277-8063", fax:"022-277-8771", address:"〒981-3217 宮城県仙台市青葉区中山台西1-1", branch:"32" },
+];
+
+// ===== 商品データ =====
+const PRODUCTS = [
+  // グラス・キット
+  { cat:1, jan:"4580829100557", name:"UBグラスエントリー150キット",        unit:1,  price:2300, msrp:3980,  desc:"簡易カバー+グラス" },
+  { cat:1, jan:"4580829100564", name:"UBグラスエントリー200キット",        unit:1,  price:2600, msrp:4980,  desc:"簡易カバー+グラス" },
+  { cat:1, jan:"4580829100571", name:"UBグラスエントリーカバー150/200共用",unit:1,  price:1000, msrp:1800,  desc:"カバー単体" },
+  { cat:1, jan:"4580829100014", name:"UBグラスカバーキット 150",           unit:1,  price:3200, msrp:5850,  desc:"湿度調整可能なカバー+グラスセット" },
+  { cat:1, jan:"4580829100021", name:"UBグラスカバーキット 200",           unit:1,  price:3500, msrp:6380,  desc:"湿度調整可能なカバー+グラスセット" },
+  { cat:1, jan:"4580829100038", name:"UBグラスカバー 150/200共用",         unit:1,  price:1780, msrp:3250,  desc:"カバー単体" },
+  { cat:1, jan:"4580829100045", name:"UBグラスエアグラビティキット 150",   unit:1,  price:7500, msrp:13800, desc:"ライト&ファン搭載のオールインワンキット" },
+  { cat:1, jan:"4580829100052", name:"UBグラスエアグラビティキット 200",   unit:1,  price:7800, msrp:14200, desc:"ライト&ファン搭載のオールインワンキット" },
+  // ツール
+  { cat:2, jan:"4580829100106", name:"UBピンセット 140 極細",              unit:1,  price:1200, msrp:2180,  desc:"狭い場所や繊細な作業に" },
+  { cat:2, jan:"4580829100113", name:"UBピンセット 160 ルーチェ",          unit:1,  price:1300, msrp:2380,  desc:"作業先が見えるルーチェタイプ" },
+  { cat:2, jan:"4580829100120", name:"UBシザース 140",                     unit:1,  price:1200, msrp:2180,  desc:"スタンダードカーブハサミ" },
+  { cat:2, jan:"4580829100137", name:"UBシザース 180",                     unit:1,  price:1500, msrp:2750,  desc:"スタンダードカーブハサミ" },
+  { cat:2, jan:"4580829100151", name:"UBマルチスティック",                 unit:1,  price:1500, msrp:2750,  desc:"ヘラと穴掘りができるマルチスティック" },
+  { cat:2, jan:"4580829100144", name:"UBスプリングシザース",               unit:1,  price:1950, msrp:3550,  desc:"刃先極小サイズ・苔のカットに最適" },
+  // ケア用品
+  { cat:3, jan:"4580829100212", name:"ネオクリアウォーター 300ml",         unit:3,  price:800,  msrp:1500,  desc:"水垢の悩みから解放される超純水" },
+  { cat:3, jan:"4580829100229", name:"ネオクリアウォーターリフィル 350ml", unit:3,  price:650,  msrp:1200,  desc:"詰替用" },
+  { cat:3, jan:"4580829100809", name:"ネオモールドプロテクト 300ml",       unit:3,  price:800,  msrp:1500,  desc:"カビ予防・除菌消臭スプレー" },
+  { cat:3, jan:"4580829100816", name:"ネオモールドプロテクトリフィル 300ml",unit:3, price:650,  msrp:1200,  desc:"詰替用" },
+  { cat:3, jan:"4580829100175", name:"UBマイクロミストスプレー",           unit:1,  price:1200, msrp:2180,  desc:"オランダ製ノズルで超微細な霧" },
+  { cat:3, jan:"4580829100168", name:"UBミストスプレーロングノーズ",       unit:1,  price:2200, msrp:4000,  desc:"ピンポイント噴霧・最後の一滴まで" },
+  { cat:3, jan:"4580829100182", name:"UBハンディミスト",                   unit:1,  price:1500, msrp:2750,  desc:"充電式霧発生機・1日3回1分で1週間稼働" },
+  // ソイル・サンド
+  { cat:4, jan:"4580829100236", name:"UBブレンドソイル 500g",              unit:3,  price:450,  msrp:820,   desc:"無肥料ソイル・固まりやすい" },
+  { cat:4, jan:"4580829100243", name:"UBブレンドソイル 1000g",             unit:3,  price:800,  msrp:1450,  desc:"無肥料ソイル・固まりやすい" },
+  { cat:4, jan:"4580829100267", name:"UBサンド ピークスサンド 250ml",      unit:3,  price:300,  msrp:545,   desc:"レイアウトサンド" },
+  { cat:4, jan:"4580829100298", name:"UBサンド リバーサンド 250ml",        unit:3,  price:300,  msrp:545,   desc:"レイアウトサンド" },
+  { cat:4, jan:"4580829100274", name:"UBサンド 溶岩サンドノーマル 250ml",  unit:3,  price:300,  msrp:545,   desc:"レイアウトサンド" },
+  { cat:4, jan:"4580829100281", name:"UBサンド 溶岩サンドパウダー 250ml",  unit:3,  price:300,  msrp:545,   desc:"レイアウトサンド" },
+  // 流木・石
+  { cat:5, jan:"4580829100304", name:"URIN WOOD 極小 4P",                  unit:3,  price:350,  msrp:650,   desc:"ミニテラリウムに最適な極小流木" },
+  { cat:5, jan:"4580829100311", name:"URINWOOD SSS 3P",                    unit:3,  price:450,  msrp:850,   desc:"マングローブ系ミニサイズキット" },
+  { cat:5, jan:"4580829100762", name:"URINWOOD BLOCK 3P",                  unit:3,  price:350,  msrp:650,   desc:"ブロックタイプの流木" },
+  { cat:5, jan:"4580829100496", name:"UBコルクSSパック",                   unit:3,  price:350,  msrp:650,   desc:"ミニテラリウムに最適なミニコルク" },
+  { cat:5, jan:"4580829100601", name:"UB雨林ウッドSSS",                    unit:100,price:180,  msrp:360,   desc:"マングローブ系バルク UBタグ付き" },
+  { cat:5, jan:"4580829100380", name:"UB雨林ウッドSS",                     unit:50, price:275,  msrp:550,   desc:"マングローブ系バルク UBタグ付き" },
+  { cat:5, jan:"4580829100397", name:"UB雨林ウッドS",                      unit:24, price:477,  msrp:950,   desc:"マングローブ系バルク UBタグ付き" },
+  { cat:5, jan:"4580829100403", name:"UB雨林ウッドM",                      unit:12, price:990,  msrp:1980,  desc:"マングローブ系バルク UBタグ付き" },
+  { cat:5, jan:"4580829100410", name:"UB雨林ウッドL",                      unit:8,  price:2180, msrp:4360,  desc:"マングローブ系バルク UBタグ付き" },
+  { cat:5, jan:"4580829100335", name:"溶岩石 SSパック",                    unit:3,  price:350,  msrp:650,   desc:"レイアウトロック" },
+  { cat:5, jan:"4580829100342", name:"龍石 SSパック",                      unit:3,  price:350,  msrp:650,   desc:"レイアウトロック" },
+  { cat:5, jan:"4580829100359", name:"山岳石 SSパック",                    unit:3,  price:350,  msrp:650,   desc:"レイアウトロック" },
+  { cat:5, jan:"4580829100366", name:"茶化石 SSパック",                    unit:3,  price:350,  msrp:650,   desc:"レイアウトロック" },
+  // フィギュア・完成品
+  { cat:6, jan:"4580829101158", name:"テラリウムフィギュア1",              unit:"30〜", price:320, msrp:580,  desc:"テラリウム用ミニサイズ・30個〜/50個〜送料無料" },
+  { cat:6, jan:"4580829100779", name:"テラリウムフィギュア2",              unit:"30〜", price:350, msrp:650,  desc:"テラリウム用ミニサイズ" },
+  { cat:6, jan:"4580829100786", name:"テラリウムフィギュア3",              unit:"30〜", price:400, msrp:730,  desc:"テラリウム用ミニサイズ" },
+  { cat:6, jan:"4580829100793", name:"テラリウムフィギュア4",              unit:"30〜", price:450, msrp:820,  desc:"テラリウム用ミニサイズ" },
+  { cat:6, jan:"4580829100755", name:"テラリウムフィギュア5",              unit:"30〜", price:500, msrp:900,  desc:"テラリウム用ミニサイズ" },
+  { cat:6, jan:"4580829101165", name:"テラリウムフィギュア6",              unit:"30〜", price:550, msrp:1000, desc:"テラリウム用ミニサイズ" },
+  { cat:6, jan:"4580829100502", name:"テラリウムピック10P",                unit:5,  price:180,  msrp:330,   desc:"" },
+  { cat:7, jan:"4580829100823", name:"シンテラリウムレディメイドS (100×100mm)",       unit:10, price:2200, msrp:3800,  desc:"苔テラリウム・植栽なし", sinterGroup:"S" },
+  { cat:7, jan:"4580829100847", name:"シンテラリウムレディメイドS /グラスカバー仕様", unit:"",  price:2980, msrp:5400,  desc:"苔テラリウム", sinterGroup:"S" },
+  { cat:7, jan:"4580829100830", name:"シンテラリウムレディメイドM (150×100mm)",       unit:5,  price:3300, msrp:5500,  desc:"苔テラリウム・植栽なし", sinterGroup:"M" },
+  { cat:7, jan:"4580829100854", name:"シンテラリウムレディメイドM /グラスカバー仕様", unit:"",  price:4080, msrp:7400,  desc:"苔テラリウム", sinterGroup:"M" },
+  { cat:7, jan:"4580829100861", name:"シンテラリウムレディメイドM /エアグラビティ仕様",unit:"", price:8300, msrp:15000, desc:"苔テラリウム", sinterGroup:"M" },
+  { cat:7, jan:"4580829101141", name:"シンテラリウムレディメイドL (100×200mm)",       unit:5,  price:5000, msrp:8800,  desc:"苔テラリウム・植栽なし", sinterGroup:"L" },
+  { cat:7, jan:"4580829100878", name:"シンテラリウムレディメイドL /グラスカバー仕様", unit:"",  price:5780, msrp:10500, desc:"苔テラリウム", sinterGroup:"L" },
+  { cat:7, jan:"4580829100885", name:"シンテラリウムレディメイドL /エアグラビティ仕様",unit:"", price:10000,msrp:18200, desc:"苔テラリウム", sinterGroup:"L" },
+];
+
+const CAT_NAMES = { 0:"すべて", 1:"グラス・キット", 2:"ツール", 3:"ケア用品", 4:"ソイル・サンド", 5:"流木・石", 6:"フィギュア・完成品", 7:"シンテラリウム完成品" };
+
+// 数量管理
+const quantities = {};
+PRODUCTS.forEach(p => { quantities[p.jan] = 0; });
+
+let currentCat = 0;
+
+
+// ===== フィギュアJANリスト（送料ルール分岐用）=====
+const FIGURE_JANS = new Set([
+  '4580829101158','4580829100779','4580829100786',
+  '4580829100793','4580829100755','4580829101165',
+  '4580829100502', // テラリウムピック
+]);
+
+
+// ===== シンテラリウム グループ定義 =====
+const SINTER_S_JANS = new Set(['4580829100823','4580829100847']); // S: 合計10個
+const SINTER_M_JANS = new Set(['4580829100830','4580829100854','4580829100861']); // M: 合計5個
+const SINTER_L_JANS = new Set(['4580829101141','4580829100878','4580829100885']); // L: 合計5個
+const SINTER_ALL_JANS = new Set([...SINTER_S_JANS, ...SINTER_M_JANS, ...SINTER_L_JANS]);
+
+// ===== テーブル描画 =====
+function renderProducts() {
+  const wrap = document.getElementById('productsWrap');
+  wrap.innerHTML = '';
+  const cats = currentCat === 0 ? [1,2,3,4,5,6,7] : [currentCat];
+
+  cats.forEach(cat => {
+    const items = PRODUCTS.filter(p => p.cat === cat);
+    if (!items.length) return;
+
+    if (cat === 6) {
+      // ===== フィギュア・完成品：カードグリッド表示 =====
+      const header = document.createElement('div');
+      header.className = 'category-block visible';
+      header.innerHTML = `<div class="cat-header"><div class="cat-title">フィギュア・完成品</div><div class="cat-count">全50種 1個単位</div></div>`;
+      wrap.appendChild(header);
+
+      const figCats = [...new Set(FIGURES_DETAIL.map(f => f.cat))];
+      figCats.forEach(fc => {
+        const fcItems = FIGURES_DETAIL.filter(f => f.cat === fc);
+        const priceTag = fc === 'ピック' ? '' : '　¥' + fcItems[0].price.toLocaleString() + '/個';
+        const fcBlock = document.createElement('div');
+
+        // ヘッダー
+        const fcHeader = document.createElement('div');
+        fcHeader.className = 'fig-cat-header';
+        fcHeader.innerHTML = '<span>' + fc + priceTag + '</span><span style="opacity:0.7;font-size:0.72rem">' + fcItems.length + '種類</span>';
+        fcBlock.appendChild(fcHeader);
+
+        // グリッド
+        const grid = document.createElement('div');
+        grid.className = 'fig-card-grid';
+
+        fcItems.forEach(f => {
+          const qty = figQtys[f.id] || 0;
+
+          const card = document.createElement('div');
+          card.className = 'fig-card' + (qty > 0 ? ' fig-has-qty' : '');
+          card.id = 'figcard_' + f.id;
+
+          // 画像
+          const imgDiv = document.createElement('div');
+          imgDiv.className = 'fig-card-img';
+          if (f.img) {
+            const img = document.createElement('img');
+            img.src = f.img; img.alt = f.name;
+            imgDiv.appendChild(img);
+          } else {
+            imgDiv.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="0.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
+          }
+          card.appendChild(imgDiv);
+
+          // ボディ
+          const body = document.createElement('div');
+          body.className = 'fig-card-body';
+
+          const nameEl = document.createElement('div');
+          nameEl.className = 'fig-card-name';
+          nameEl.textContent = f.name;
+          body.appendChild(nameEl);
+
+          if (f.note) {
+            const noteEl = document.createElement('div');
+            noteEl.className = 'fig-card-note';
+            noteEl.textContent = f.note;
+            body.appendChild(noteEl);
+          }
+
+          const janEl = document.createElement('div');
+          janEl.className = 'fig-card-jan';
+          janEl.textContent = f.jan;
+          body.appendChild(janEl);
+
+          const priceEl = document.createElement('div');
+          priceEl.className = 'fig-card-price';
+          priceEl.innerHTML = '¥' + f.price.toLocaleString() + '<span> 上代¥' + f.msrp.toLocaleString() + '</span>';
+          body.appendChild(priceEl);
+
+          // 数量コントロール
+          const ctrl = document.createElement('div');
+          ctrl.className = 'fig-qty-ctrl';
+
+          const btnMinus = document.createElement('button');
+          btnMinus.className = 'fig-qty-btn';
+          btnMinus.textContent = '−';
+          btnMinus.addEventListener('click', function(e) { e.stopPropagation(); figChg(f.id, -1); });
+
+          const inp = document.createElement('input');
+          inp.className = 'fig-qty-in';
+          inp.type = 'number';
+          inp.min = '0';
+          inp.value = qty;
+          inp.id = 'fqi_' + f.id;
+          inp.addEventListener('change', function() { figInp(f.id, this.value); });
+          inp.addEventListener('input',  function() { figInp(f.id, this.value); });
+
+          const btnPlus = document.createElement('button');
+          btnPlus.className = 'fig-qty-btn';
+          btnPlus.textContent = '＋';
+          btnPlus.addEventListener('click', function(e) { e.stopPropagation(); figChg(f.id, 1); });
+
+          ctrl.appendChild(btnMinus);
+          ctrl.appendChild(inp);
+          ctrl.appendChild(btnPlus);
+          body.appendChild(ctrl);
+
+          const subEl = document.createElement('div');
+          subEl.className = 'fig-card-sub';
+          subEl.id = 'fsub_' + f.id;
+          subEl.textContent = qty > 0 ? '¥' + (f.price * qty).toLocaleString() : '';
+          body.appendChild(subEl);
+
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+
+        fcBlock.appendChild(grid);
+        wrap.appendChild(fcBlock);
+      });
+
+    } else {
+      // ===== 通常商品：テーブル表示 =====
+      const block = document.createElement('div');
+      block.className = 'category-block visible';
+      block.innerHTML = `
+        <div class="cat-header">
+          <div class="cat-title">${CAT_NAMES[cat]}</div>
+          <div class="cat-count">${items.length} items</div>
+        </div>
+        <table class="product-table">
+          <thead>
+            <tr>
+              <th class="td-check"></th>
+              <th>商品名</th>
+              <th class="td-unit">発注単位</th>
+              <th class="td-price">卸価格</th>
+              <th class="td-msrp">参考上代</th>
+              <th class="td-qty">発注数</th>
+              <th class="td-subtotal">小計</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-${cat}"></tbody>
+        </table>`;
+      wrap.appendChild(block);
+
+      const tbody = document.getElementById(`tbody-${cat}`);
+      items.forEach(p => {
+        const tr = document.createElement('tr');
+        if (quantities[p.jan] > 0) tr.classList.add('checked');
+        tr.dataset.jan = p.jan;
+        const subtotal = quantities[p.jan] > 0 ? `¥${(p.price * quantities[p.jan]).toLocaleString()}` : '−';
+        const unitStr = p.unit !== "" ? `<span class="unit-badge">×${p.unit}</span>` : '';
+        tr.innerHTML = `
+          <td class="td-check">
+            <input type="checkbox" data-jan="${p.jan}" ${quantities[p.jan] > 0 ? 'checked' : ''} onchange="toggleCheck(this)">
+          </td>
+          <td class="td-name">
+            <div class="prod-name">${p.name}</div>
+            ${p.desc ? `<div class="prod-desc">${p.desc}</div>` : ''}
+            ${p.sinterGroup ? `<div class="prod-desc" style="color:#5c7a3e;font-weight:500">
+              📦 ${p.sinterGroup}グループ　発注単位：${p.sinterGroup === 'S' ? '合計10個' : '合計5個'}
+              （S+M+L全種発注で送料無料 / 単独発注¥1,500）
+            </div>` : ''}
+            <div class="prod-jan">${p.jan}</div>
+          </td>
+          <td class="td-unit">${unitStr}</td>
+          <td class="td-price">¥${p.price.toLocaleString()}</td>
+          <td class="td-msrp">¥${p.msrp.toLocaleString()}</td>
+          <td class="td-qty">
+            <div class="qty-wrap">
+              <button class="qty-btn" onclick="changeQty('${p.jan}',-1,event)">−</button>
+              <input class="qty-input" type="number" min="0" value="${quantities[p.jan]}"
+                data-jan="${p.jan}" onchange="setQty(this)" onclick="event.stopPropagation()">
+              <button class="qty-btn" onclick="changeQty('${p.jan}',1,event)">＋</button>
+            </div>
+          </td>
+          <td class="td-subtotal" id="sub-${p.jan}">${subtotal}</td>`;
+
+        tr.addEventListener('click', (e) => {
+          if (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
+          const cb = tr.querySelector('input[type="checkbox"]');
+          cb.checked = !cb.checked;
+          toggleCheck(cb);
+        });
+        tbody.appendChild(tr);
+      });
+    } // end if cat===6 else
+  }); // end cats.forEach
+}
+
+
+// ===== フィギュアカード数量操作 =====
+function figChg(id, d) {
+  figQtys[id] = Math.max(0, (figQtys[id]||0) + d);
+  const el = document.getElementById('fqi_'+id); if(el) el.value = figQtys[id];
+  figUpdateCard(id); updateSummary();
+}
+function figInp(id, v) {
+  figQtys[id] = Math.max(0, parseInt(v)||0);
+  figUpdateCard(id); updateSummary();
+}
+function figUpdateCard(id) {
+  const f = FIGURES_DETAIL.find(x=>x.id===id); if(!f) return;
+  const qty = figQtys[id]||0;
+  const card = document.getElementById('figcard_'+id);
+  const sub  = document.getElementById('fsub_'+id);
+  if(card) card.className = 'fig-card' + (qty>0 ? ' fig-has-qty' : '');
+  if(sub)  sub.textContent = qty>0 ? '¥'+(f.price*qty).toLocaleString() : '';
+}
+function calcFigureTotal() {
+  return FIGURES_DETAIL.filter(f=>f.cat!=='ピック').reduce((s,f)=>s+(figQtys[f.id]||0), 0);
+}
+function calcFigureSubtotal() {
+  return FIGURES_DETAIL.reduce((s,f)=>s+f.price*(figQtys[f.id]||0), 0);
+}
+
+
+
+// ===== 店舗情報の保存・復元 =====
+function saveStoreInfo() {
+  try {
+    const data = {
+      storeName:   document.getElementById('storeName').value,
+      staffName:   document.getElementById('staffName').value,
+      storeEmail:  document.getElementById('storeEmail').value,
+      storeNote:   document.getElementById('storeNote').value,
+    };
+    localStorage.setItem('ub_store_info', JSON.stringify(data));
+  } catch(e) {}
+}
+
+function restoreStoreInfo() {
+  try {
+    const saved = localStorage.getItem('ub_store_info');
+    if (!saved) return;
+    const data = JSON.parse(saved);
+    if (data.storeName) {
+      document.getElementById('storeName').value = data.storeName;
+      onStoreSelect(); // 売場名・TEL等を自動セット
+    }
+    if (data.staffName)  document.getElementById('staffName').value  = data.staffName;
+    if (data.storeEmail) document.getElementById('storeEmail').value = data.storeEmail;
+    if (data.storeNote)  document.getElementById('storeNote').value  = data.storeNote;
+  } catch(e) {}
+}
+
+// ===== 送料計算 =====
+function calcShipping() {
+  // 通常商品
+  const normalItems = PRODUCTS.filter(p => quantities[p.jan] > 0 && !FIGURE_JANS.has(p.jan) && !SINTER_ALL_JANS.has(p.jan));
+  const normalTotal  = normalItems.reduce((s,p) => s + p.price * quantities[p.jan], 0);
+  let normalShipping = 0, normalShippingLabel = '';
+  if (normalItems.length > 0) {
+    if (normalTotal >= 10000) {
+      normalShippingLabel = '通常商品：送料無料';
+    } else {
+      normalShipping = 1500;
+      normalShippingLabel = `通常商品：送料¥1,500（あと¥${(10000-normalTotal).toLocaleString()}で無料）`;
+    }
+  }
+
+  // フィギュア（figQtysベース）
+  const figureQty = calcFigureTotal();
+  let figureShipping = 0, figureShippingLabel = '';
+  if (figureQty > 0) {
+    if (figureQty >= 50) {
+      figureShippingLabel = `フィギュア${figureQty}個：送料無料`;
+    } else if (figureQty >= 30) {
+      figureShipping = 550;
+      figureShippingLabel = `フィギュア${figureQty}個：送料¥550（50個〜で無料）`;
+    } else {
+      figureShipping = -1;
+      figureShippingLabel = `⚠️ フィギュアは30個以上から（現在${figureQty}個）`;
+    }
+  }
+
+  // シンテラリウム
+  const sinterQtyS = [...SINTER_S_JANS].reduce((s,j) => s+(quantities[j]||0), 0);
+  const sinterQtyM = [...SINTER_M_JANS].reduce((s,j) => s+(quantities[j]||0), 0);
+  const sinterQtyL = [...SINTER_L_JANS].reduce((s,j) => s+(quantities[j]||0), 0);
+  let sinterUnitError = [];
+  if (sinterQtyS > 0 && sinterQtyS < 10) sinterUnitError.push(`S：${sinterQtyS}個（10個単位）`);
+  if (sinterQtyM > 0 && sinterQtyM < 5)  sinterUnitError.push(`M：${sinterQtyM}個（5個単位）`);
+  if (sinterQtyL > 0 && sinterQtyL < 5)  sinterUnitError.push(`L：${sinterQtyL}個（5個単位）`);
+  const sOk = sinterQtyS >= 10, mOk = sinterQtyM >= 5, lOk = sinterQtyL >= 5;
+  const anySinter = sinterQtyS > 0 || sinterQtyM > 0 || sinterQtyL > 0;
+  let sinterShipping = 0, sinterShippingLabel = '';
+  if (anySinter) {
+    if (sinterUnitError.length > 0) {
+      sinterShipping = -2;
+      sinterShippingLabel = `⚠️ シンテラリウム発注単位未達：${sinterUnitError.join(' / ')}`;
+    } else if (sOk && mOk && lOk) {
+      sinterShippingLabel = `シンテラリウム：送料無料（S${sinterQtyS}/M${sinterQtyM}/L${sinterQtyL}個）`;
+    } else {
+      const orderedCount = (sOk?1:0)+(mOk?1:0)+(lOk?1:0);
+      sinterShipping = orderedCount * 1500;
+      const remaining = (!sOk&&sinterQtyS===0?['S']:[]).concat(!mOk&&sinterQtyM===0?['M']:[]).concat(!lOk&&sinterQtyL===0?['L']:[]);
+      sinterShippingLabel = `シンテラリウム：¥${sinterShipping.toLocaleString()}${remaining.length>0?'（'+remaining.join('・')+'も追加で送料無料）':''}`;
+    }
+  }
+
+  return { normalTotal, normalShipping, normalShippingLabel,
+           figureQty, figureShipping, figureShippingLabel,
+           sinterShipping, sinterShippingLabel };
+}
+
+// ===== 通常商品 数量・チェック操作 =====
+function toggleCheck(cb) {
+  const jan = cb.dataset.jan;
+  const tr  = cb.closest('tr');
+  if (cb.checked) {
+    if (quantities[jan] === 0) quantities[jan] = 1;
+  } else {
+    quantities[jan] = 0;
+  }
+  tr.classList.toggle('checked', cb.checked);
+  const inp = tr.querySelector('.qty-input');
+  if (inp) inp.value = quantities[jan];
+  const sub = document.getElementById('sub-' + jan);
+  if (sub) sub.textContent = quantities[jan] > 0 ? '¥' + (PRODUCTS.find(p=>p.jan===jan).price * quantities[jan]).toLocaleString() : '−';
+  updateSummary();
+}
+
+function changeQty(jan, delta, e) {
+  if (e) e.stopPropagation();
+  const p = PRODUCTS.find(x => x.jan === jan);
+  if (!p) return;
+  quantities[jan] = Math.max(0, (quantities[jan] || 0) + delta);
+  const inp = document.querySelector(`.qty-input[data-jan="${jan}"]`);
+  if (inp) inp.value = quantities[jan];
+  const cb = document.querySelector(`input[type="checkbox"][data-jan="${jan}"]`);
+  if (cb) {
+    cb.checked = quantities[jan] > 0;
+    cb.closest('tr').classList.toggle('checked', quantities[jan] > 0);
+  }
+  const sub = document.getElementById('sub-' + jan);
+  if (sub) sub.textContent = quantities[jan] > 0 ? '¥' + (p.price * quantities[jan]).toLocaleString() : '−';
+  updateSummary();
+}
+
+function setQty(inp) {
+  const jan = inp.dataset.jan;
+  const p = PRODUCTS.find(x => x.jan === jan);
+  if (!p) return;
+  quantities[jan] = Math.max(0, parseInt(inp.value) || 0);
+  inp.value = quantities[jan];
+  const cb = document.querySelector(`input[type="checkbox"][data-jan="${jan}"]`);
+  if (cb) {
+    cb.checked = quantities[jan] > 0;
+    cb.closest('tr').classList.toggle('checked', quantities[jan] > 0);
+  }
+  const sub = document.getElementById('sub-' + jan);
+  if (sub) sub.textContent = quantities[jan] > 0 ? '¥' + (p.price * quantities[jan]).toLocaleString() : '−';
+  updateSummary();
+}
+
+function updateSummary() {
+  const items = PRODUCTS.filter(p => quantities[p.jan] > 0);
+  const figTotal = calcFigureSubtotal();
+  const total = items.reduce((s, p) => s + p.price * quantities[p.jan], 0) + figTotal;
+  const figActiveItems = FIGURES_DETAIL.filter(f=>(figQtys[f.id]||0)>0);
+  document.getElementById('sumCount').textContent = items.length + figActiveItems.length;
+  document.getElementById('sumPrice').textContent = `¥${total.toLocaleString()}`;
+
+  const { normalShipping, normalShippingLabel,
+          figureShipping, figureShippingLabel,
+          sinterShipping, sinterShippingLabel } = calcShipping();
+
+  const note = document.getElementById('shippingNote');
+  const hasError = figureShipping === -1;
+  const totalShipping = (normalShipping) + (figureShipping > 0 ? figureShipping : 0);
+
+  let labelParts = [];
+  if (normalShippingLabel) labelParts.push(normalShippingLabel);
+  if (figureShippingLabel)  labelParts.push(figureShippingLabel);
+
+  if (items.length === 0) {
+    note.textContent = '送料別途';
+    note.className = 'shipping-note shipping-ng';
+  } else if (hasError) {
+    note.textContent = figureShippingLabel;
+    note.className = 'shipping-note shipping-ng';
+  } else if (sinterShipping === -2) {
+    note.textContent = sinterShippingLabel;
+    note.className = 'shipping-note shipping-ng';
+  } else if (totalShipping === 0) {
+    note.textContent = '✓ 送料無料';
+    note.className = 'shipping-note shipping-ok';
+  } else {
+    // 合算表記を組み立て
+    let parts = [];
+    if (normalShipping > 0)  parts.push(`通常¥${normalShipping.toLocaleString()}`);
+    if (normalShipping === 0 && normalShippingLabel) parts.push('通常送料無料');
+    if (figureShipping > 0)  parts.push(`フィギュア¥${figureShipping.toLocaleString()}`);
+    if (figureShipping === 0 && figureShippingLabel) parts.push('フィギュア送料無料');
+    note.textContent = `送料 ¥${totalShipping.toLocaleString()}（${parts.join(' ＋ ')}）`;
+    note.className = 'shipping-note shipping-ng';
+  }
+}
+
+// ===== カテゴリタブ =====
+document.getElementById('catNav').addEventListener('click', e => {
+  const tab = e.target.closest('.cat-tab');
+  if (!tab) return;
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  currentCat = parseInt(tab.dataset.cat);
+  renderProducts();
+
+});
+
+// ===== モーダル =====
+function openModal() {
+  // ===== バリデーション =====
+  const normalItems = PRODUCTS.filter(p => quantities[p.jan] > 0);
+  const figItems    = FIGURES_DETAIL.filter(f => (figQtys[f.id]||0) > 0);
+  if (normalItems.length === 0 && figItems.length === 0) {
+    alert('発注する商品を選択してください。'); return;
+  }
+  const storeIdx   = parseInt(document.getElementById('storeName').value);
+  const staffName  = document.getElementById('staffName').value.trim();
+  const storeEmail = document.getElementById('storeEmail').value.trim();
+  const errs = [];
+  if (isNaN(storeIdx)) errs.push('・店舗名を選択してください');
+  if (!staffName)      errs.push('・担当者名を入力してください');
+  if (!storeEmail)     errs.push('・メールアドレスを入力してください（必須）');
+  if (errs.length) { alert('入力内容を確認してください\n\n' + errs.join('\n')); return; }
+
+  const storeName  = `ペットエコ${STORE_MASTER[storeIdx].name}　${STORE_MASTER[storeIdx].uriba}`;
+  const deliveryDate = document.getElementById('deliveryDate').value || '指定なし';
+
+  // ===== 金額計算 =====
+  const figSubTotal = calcFigureSubtotal();
+  const total = normalItems.reduce((s,p) => s + p.price * quantities[p.jan], 0) + figSubTotal;
+  const tax   = Math.round(total * 0.1);
+  const inc   = total + tax;
+
+  
+// ===== 店舗情報の保存・復元 =====
+function saveStoreInfo() {
+  try {
+    const data = {
+      storeName:   document.getElementById('storeName').value,
+      staffName:   document.getElementById('staffName').value,
+      storeEmail:  document.getElementById('storeEmail').value,
+      storeNote:   document.getElementById('storeNote').value,
+    };
+    localStorage.setItem('ub_store_info', JSON.stringify(data));
+  } catch(e) {}
+}
+
+function restoreStoreInfo() {
+  try {
+    const saved = localStorage.getItem('ub_store_info');
+    if (!saved) return;
+    const data = JSON.parse(saved);
+    if (data.storeName) {
+      document.getElementById('storeName').value = data.storeName;
+      onStoreSelect(); // 売場名・TEL等を自動セット
+    }
+    if (data.staffName)  document.getElementById('staffName').value  = data.staffName;
+    if (data.storeEmail) document.getElementById('storeEmail').value = data.storeEmail;
+    if (data.storeNote)  document.getElementById('storeNote').value  = data.storeNote;
+  } catch(e) {}
+}
+
+// ===== 送料計算 =====
+  const { normalShipping, normalShippingLabel,
+          figureShipping, figureShippingLabel,
+          sinterShipping, sinterShippingLabel } = calcShipping();
+  if (figureShipping === -1) { alert(figureShippingLabel.replace('⚠️ ','')); return; }
+  if (sinterShipping === -2) { alert(sinterShippingLabel.replace('⚠️ ','')); return; }
+  const totalShipping = normalShipping
+    + (figureShipping > 0 ? figureShipping : 0)
+    + (sinterShipping > 0 ? sinterShipping : 0);
+
+  // 送料内訳行
+  const shippingRows = [];
+  if (normalShippingLabel)
+    shippingRows.push({ label:'通常商品', detail: normalShippingLabel.replace('通常商品：',''), amount: normalShipping });
+  if (figureShippingLabel && figureShipping !== -1)
+    shippingRows.push({ label:'フィギュア', detail: figureShippingLabel.replace(/^フィギュア\d+個：/,'').replace('フィギュア',''), amount: figureShipping > 0 ? figureShipping : 0 });
+  if (sinterShippingLabel && sinterShipping !== -2)
+    shippingRows.push({ label:'シンテラリウム', detail: sinterShippingLabel.replace('シンテラリウム：',''), amount: sinterShipping > 0 ? sinterShipping : 0 });
+
+  const shippingLabel = totalShipping === 0 ? '送料無料'
+    : `¥${totalShipping.toLocaleString()}`;
+
+  // ===== プレビューHTML =====
+  let previewHTML = `<div style="font-size:0.8rem;color:var(--stone);margin-bottom:12px">発注内容 — ${storeName}　${staffName}様</div>`;
+
+  // 通常商品
+  if (normalItems.length > 0) {
+    previewHTML += `<div style="font-size:0.72rem;font-weight:600;color:var(--green);margin-bottom:4px">▌ 通常商品</div>
+    <table style="width:100%;border-collapse:collapse;font-size:0.82rem;margin-bottom:12px">
+      <thead><tr style="background:var(--cream)">
+        <th style="padding:5px 8px;text-align:left;font-weight:500;color:var(--stone)">商品名</th>
+        <th style="padding:5px 8px;text-align:center;width:55px;font-weight:500;color:var(--stone)">数量</th>
+        <th style="padding:5px 8px;text-align:right;width:80px;font-weight:500;color:var(--stone)">小計</th>
+      </tr></thead><tbody>`;
+    normalItems.forEach(p => {
+      previewHTML += `<tr style="border-bottom:1px solid #f0ede8">
+        <td style="padding:6px 8px">${p.name}<span style="font-size:0.68rem;color:#bbb;margin-left:6px">JAN:${p.jan}</span></td>
+        <td style="padding:6px 8px;text-align:center">${quantities[p.jan]}個</td>
+        <td style="padding:6px 8px;text-align:right;font-weight:500">¥${(p.price*quantities[p.jan]).toLocaleString()}</td>
+      </tr>`;
+    });
+    previewHTML += `</tbody></table>`;
+  }
+
+  // フィギュア
+  if (figItems.length > 0) {
+    const figTotalQty = calcFigureTotal();
+    previewHTML += `<div style="font-size:0.72rem;font-weight:600;color:var(--green);margin-bottom:4px">▌ フィギュア（合計${figTotalQty}個）</div>
+    <table style="width:100%;border-collapse:collapse;font-size:0.82rem;margin-bottom:12px">
+      <thead><tr style="background:var(--cream)">
+        <th style="padding:5px 8px;text-align:left;font-weight:500;color:var(--stone)">商品名</th>
+        <th style="padding:5px 8px;text-align:center;width:55px;font-weight:500;color:var(--stone)">数量</th>
+        <th style="padding:5px 8px;text-align:right;width:80px;font-weight:500;color:var(--stone)">小計</th>
+      </tr></thead><tbody>`;
+    figItems.forEach(f => {
+      const qty = figQtys[f.id]||0;
+      previewHTML += `<tr style="border-bottom:1px solid #f0ede8">
+        <td style="padding:6px 8px">${f.name}<span style="font-size:0.7rem;color:#888;margin-left:5px">${f.cat}</span></td>
+        <td style="padding:6px 8px;text-align:center">${qty}個</td>
+        <td style="padding:6px 8px;text-align:right;font-weight:500">¥${(f.price*qty).toLocaleString()}</td>
+      </tr>`;
+    });
+    previewHTML += `</tbody></table>`;
+  }
+
+  // 金額・送料
+  const shippingDetailHtml = shippingRows.map(r =>
+    `<tr><td style="padding:2px 8px;color:var(--stone);font-size:0.78rem">　${r.label}</td>
+     <td style="padding:2px 8px;font-size:0.78rem;color:var(--stone)">${r.detail}</td>
+     <td style="padding:2px 8px;text-align:right;font-weight:500;font-size:0.82rem">${r.amount===0?'<span style="color:#b8d98a">無料</span>':'¥'+r.amount.toLocaleString()}</td></tr>`
+  ).join('');
+
+  // 送料内訳テキスト（シンプルに）
+  const shippingDetailLines = shippingRows.map(r =>
+    `<div style="display:flex;justify-content:space-between;padding:3px 0;font-size:0.82rem">
+      <span style="color:rgba(255,255,255,0.75)">${r.label}</span>
+      <span>${r.amount===0?'<span style="color:#b8d98a">無料</span>':'¥'+r.amount.toLocaleString()}</span>
+    </div>`
+  ).join('');
+
+  previewHTML += `<div class="preview-total">
+    <div style="display:flex;justify-content:space-between;padding:3px 0;font-size:0.85rem">
+      <span>小計（税別）</span><span class="total-num">¥${total.toLocaleString()}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding:3px 0;font-size:0.85rem">
+      <span>消費税(10%)</span><span class="total-num">¥${tax.toLocaleString()}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding:5px 0 3px;font-size:0.9rem;font-weight:600;border-top:1px solid rgba(255,255,255,0.25);margin-top:4px">
+      <span>合計（税込）</span><span>¥${inc.toLocaleString()}</span>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.25);margin-top:8px;padding-top:8px">
+      <div style="font-size:0.72rem;opacity:0.65;margin-bottom:5px;letter-spacing:0.05em">── 送料内訳 ──</div>
+      ${shippingDetailLines}
+      <div style="display:flex;justify-content:space-between;padding:4px 0 2px;font-size:0.85rem;border-top:1px solid rgba(255,255,255,0.2);margin-top:4px">
+        <span>送料合計</span>
+        <span>${totalShipping===0?'<span style="color:#b8d98a;font-weight:600">無料</span>':'<span style="font-weight:600">¥'+totalShipping.toLocaleString()+'</span>'}</span>
+      </div>
+    </div>
+    <div style="background:rgba(255,255,255,0.18);border-radius:3px;padding:12px 14px;margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:0.85rem">お支払総額（税込＋送料）</span>
+      <span style="font-size:1.3rem;font-weight:700;color:#c8e89a">¥${(inc+totalShipping).toLocaleString()}</span>
+    </div>
+  </div>`;
+
+  document.getElementById('orderPreview').innerHTML = previewHTML;
+
+  // ===== メモ欄 =====
+  document.getElementById('modalNotes').innerHTML = `
+    <p>📦 送料：${shippingLabel}${shippingRows.length>0?' （'+shippingRows.map(r=>r.label+(r.amount===0?':無料':':¥'+r.amount.toLocaleString())).join(' ＋ ')+'）':''}</p>
+    <p>💴 価格はすべて税別・表示の合計は参考値です</p>
+    <p>📅 希望納品日：${deliveryDate}</p>`;
+
+  // ===== メール本文 =====
+  let mailBody = `件名：【発注】UNKNOWN BOTANICAL 2026 vol.6 / ${storeName}\n\n有限会社ネイチャーフィールド\n担当：横江幸嗣 様\n\nいつもお世話になっております。\n${storeName}の${staffName}です。\n下記の通り発注をお願いいたします。\n\n`;
+  if (normalItems.length > 0) {
+    mailBody += `【通常商品】\n`;
+    normalItems.forEach(p => {
+      mailBody += `  ${p.name}（JAN:${p.jan}）　${quantities[p.jan]}個　¥${(p.price*quantities[p.jan]).toLocaleString()}\n`;
+    });
+    mailBody += `\n`;
+  }
+  if (figItems.length > 0) {
+    mailBody += `【フィギュア】\n`;
+    figItems.forEach(f => {
+      const qty = figQtys[f.id]||0;
+      mailBody += `  ${f.name}（${f.cat} / JAN:${f.jan}）　${qty}個　¥${(f.price*qty).toLocaleString()}\n`;
+    });
+    mailBody += `\n`;
+  }
+  mailBody += `小計（税別）：¥${total.toLocaleString()}\n消費税（10%）：¥${tax.toLocaleString()}\n合計（税込）：¥${inc.toLocaleString()}\n送料：${shippingLabel}\nお支払総額：¥${(inc+totalShipping).toLocaleString()}\n希望納品日：${deliveryDate}\n\n何卒よろしくお願いいたします。\n\n${storeName}\n${staffName}`;
+  document.getElementById('mailText').value = mailBody;
+
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+function copyMail() {
+  const text = document.getElementById('mailText').value;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'コピー済 ✓';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+// ===== Google Apps Script URL（設定手順シートに記載のURLをここに貼る） =====
+
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbykIxiUfElLtFCn5HF1pGV6kT1JOLc-cXjeoBpD4-a6GzVHpQZoR3DS0rorTzrE2_ZG/exec';
+
+
+
+async function sendMail() {
+  const storeIdx  = parseInt(document.getElementById('storeName').value);
+  const storeName = isNaN(storeIdx) ? '' : `ペットエコ${STORE_MASTER[storeIdx].name}　${STORE_MASTER[storeIdx].uriba}`;
+  const storeUriba  = isNaN(storeIdx) ? '' : STORE_MASTER[storeIdx].uriba;
+  const storeAddress = document.getElementById('storeAddress').value;
+  const staffName    = document.getElementById('staffName').value.trim();
+  const storeEmail   = document.getElementById('storeEmail').value.trim();
+  const deliveryDate = document.getElementById('deliveryDate').value;
+  const storeTel     = document.getElementById('storeTel').value.trim();
+  const storeNote    = document.getElementById('storeNote').value.trim();
+
+  if (!storeName || !staffName) {
+    alert('店舗名と担当者名を入力してください。');
+    return;
+  }
+  if (!storeEmail) {
+    alert('メールアドレスは必須です。');
+    return;
+  }
+
+  const normalItems = PRODUCTS.filter(p => quantities[p.jan] > 0);
+  const figItems = FIGURES_DETAIL.filter(f=>(figQtys[f.id]||0)>0);
+  const items = normalItems; // 通常商品（表示用）
+  if (normalItems.length === 0 && figItems.length === 0) {
+    alert('発注する商品を選択してください。');
+    return;
+  }
+
+  const figSubTotal = calcFigureSubtotal();
+  const total = items.reduce((s, p) => s + p.price * quantities[p.jan], 0) + figSubTotal;
+  const tax   = Math.round(total * 0.1);
+  const inc   = total + tax;
+  const today = new Date().toLocaleDateString('ja-JP', { year:'numeric', month:'long', day:'numeric' });
+
+  // 送料を再計算（sendMailはopenModalと独立して呼ばれる場合があるため）
+  const { normalShipping, normalShippingLabel, figureShipping, figureShippingLabel,
+          sinterShipping, sinterShippingLabel } = calcShipping();
+  const totalShipping = normalShipping
+    + (figureShipping > 0 ? figureShipping : 0)
+    + (sinterShipping > 0 ? sinterShipping : 0);
+  let shippingParts = [];
+  if (normalShipping > 0)  shippingParts.push(`通常商品 ¥${normalShipping.toLocaleString()}`);
+  if (normalShipping === 0 && normalShippingLabel) shippingParts.push('通常商品 送料無料');
+  if (figureShipping > 0)  shippingParts.push(`フィギュア ¥${figureShipping.toLocaleString()}`);
+  if (figureShipping === 0 && figureShippingLabel) shippingParts.push('フィギュア 送料無料');
+  if (sinterShipping > 0)  shippingParts.push(`シンテラリウム ¥${sinterShipping.toLocaleString()}`);
+  if (sinterShipping === 0 && sinterShippingLabel) shippingParts.push('シンテラリウム 送料無料');
+  const shipping = totalShipping === 0 ? '送料無料'
+    : `¥${totalShipping.toLocaleString()}（${shippingParts.join(' ＋ ')}）`;
+
+  // 送信ボタンをローディング状態に
+  const btn = document.querySelector('.btn-send-mail');
+  btn.textContent = '送信中...';
+  btn.disabled = true;
+  btn.style.background = '#888';
+
+  // 送信データ組み立て
+  const orderData = {
+    timestamp:    today,
+    storeName,
+    staffName,
+    storeEmail,
+    storeTel,
+    deliveryDate: deliveryDate || '指定なし',
+    storeNote,
+    totalExTax:   total,
+    tax,
+    totalIncTax:  inc,
+    shipping:     shipping,
+    shippingDetail: shippingParts.join(' + '),
+    mailBody:     document.getElementById('mailText').value,
+    items: [
+      ...items.map(p => ({
+        jan:p.jan, name:p.name, price:p.price, qty:quantities[p.jan], subtotal:p.price*quantities[p.jan]
+      })),
+      ...figItems.map(f=>({
+        jan:f.jan, name:f.name+'（'+f.cat+'）', price:f.price, qty:figQtys[f.id], subtotal:f.price*figQtys[f.id]
+      }))
+    ],
+
+  };
+
+  // GAS URLが設定されていない場合はフォールバック（メールアプリ起動）
+  if (GAS_URL === 'YOUR_GAS_URL_HERE') {
+    const subject = encodeURIComponent(`【発注】UNKNOWN BOTANICAL 2026 vol.6 / ${storeName}`);
+    const body    = encodeURIComponent(document.getElementById('mailText').value);
+    window.location.href = `mailto:naturefieldky@gmail.com?cc=${storeEmail}&subject=${subject}&body=${body}`;
+    btn.textContent = 'メールで送信する';
+    btn.disabled = false;
+    btn.style.background = '';
+    return;
+  }
+
+  // GASにPOST送信
+  try {
+    const formData = new FormData();
+    formData.append('data', JSON.stringify(orderData));
+    await fetch(GAS_URL, { method:'POST', body:formData, mode:'no-cors' });
+  } catch (err) {
+    console.log('GAS送信エラー（データは送信済みの場合あり）:', err);
+  }
+
+  // 確認書データを生成（送信成功・失敗に関わらず常に表示）
+  btn.textContent = '送信完了';
+  const storeInfo = STORE_MASTER[storeIdx];
+  const dnData = {
+    storeName, storeAddress: storeInfo.address, storeTel: storeInfo.tel,
+    staffName, branch: storeInfo.branch || '00',
+    normalItems: items.map(function(p){ return {name:p.name, jan:p.jan, price:p.price, qty:quantities[p.jan]}; }),
+    figItems: figItems.map(function(f){ return {name:f.name, cat:f.cat, jan:f.jan, price:f.price, qty:figQtys[f.id]}; }),
+    total, tax, inc, totalShipping
+  };
+  const dnNo = generateDeliveryNote(dnData);
+  window._lastDnNo = dnNo;
+  window._lastStoreEmail = storeEmail;
+  window._lastStoreName = storeName;
+
+  const overlay = document.getElementById('modalOverlay');
+  overlay.innerHTML = `
+    <div class="modal">
+      <div class="modal-header" style="background:#3d4a2e">
+        <h2>✓ 発注が完了しました</h2>
+      </div>
+      <div class="modal-body" style="text-align:center;padding:40px 24px">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:3rem;color:#5c7a3e;margin-bottom:16px">✦</div>
+        <div style="font-size:1rem;margin-bottom:8px;font-weight:500">${storeName}　${staffName}様</div>
+        <div style="font-size:0.85rem;color:#7a7568;margin-bottom:16px;line-height:1.8">
+          発注を受け付けました。<br>
+          内容確認後、折り返しご連絡いたします。<br>
+          <span style="font-size:0.78rem">小計（税別）¥${total.toLocaleString()}　合計（税込）¥${inc.toLocaleString()}</span>
+        </div>
+        <div style="font-size:0.82rem;color:#3d4a2e;font-weight:500;margin-bottom:6px">
+          確認書No. ${dnNo}
+        </div>
+        <div style="font-size:0.72rem;color:#888;margin-bottom:6px">枝番：${dnData.branch}</div>
+        <div style="font-size:0.78rem;color:#aaa;margin-bottom:20px">
+          naturefieldky@gmail.com へ送信されました
+        </div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px">
+          <button onclick="printDeliveryNote()" style="
+            background:#3d4a2e;color:#fff;border:none;padding:11px 24px;
+            font-family:'Noto Sans JP',sans-serif;font-size:0.85rem;
+            cursor:pointer;border-radius:2px;letter-spacing:0.05em">
+            🖨 確認書を印刷
+          </button>
+          <button onclick="emailDeliveryNote(window._lastDnNo, window._lastStoreEmail, window._lastStoreName)" style="
+            background:#fff;color:#3d4a2e;border:1px solid #3d4a2e;padding:11px 24px;
+            font-family:'Noto Sans JP',sans-serif;font-size:0.85rem;
+            cursor:pointer;border-radius:2px;letter-spacing:0.05em">
+            ✉ 確認書をメールで送信
+          </button>
+        </div>
+        <button onclick="location.reload()" style="
+          background:transparent;color:#aaa;border:1px solid #ddd;padding:10px 28px;
+          font-family:'Noto Sans JP',sans-serif;font-size:0.82rem;
+          cursor:pointer;border-radius:2px">
+          新しい発注をする
+        </button>
+      </div>
+    </div>`;
+}
+
+
+
+// ===== 価格マスタ読み込み =====
+async function loadPriceMaster() {
+  const statusEl = document.getElementById('priceLoadStatus');
+  try {
+    const res = await fetch(GAS_URL + '?action=all', { mode: 'cors' });
+    if (!res.ok) throw new Error('fetch failed');
+    const json = await res.json();
+    if (json.status === 'ok' && json.prices) {
+      let updatedPrice = 0, updatedImg = 0;
+
+      // 通常商品：価格更新
+      PRODUCTS.forEach(p => {
+        if (json.prices[p.jan]) {
+          p.price = json.prices[p.jan].price;
+          p.msrp  = json.prices[p.jan].msrp;
+          updatedPrice++;
+        }
+      });
+
+      // フィギュア：価格＋画像URL更新（idで照合）
+      if (json.figures) {
+        FIGURES_DETAIL.forEach(f => {
+          if (json.figures[f.id]) {
+            const d = json.figures[f.id];
+            if (d.price) f.price = d.price;
+            if (d.msrp)  f.msrp  = d.msrp;
+            if (d.img)   { f.img = d.img; updatedImg++; }
+          }
+        });
+      }
+
+      if (statusEl) {
+        statusEl.textContent = `✓ マスタ読み込み済（価格${updatedPrice}品目・画像${updatedImg}件）`;
+        statusEl.style.color = '#5c7a3e';
+      }
+      return true;
+    }
+  } catch(e) {
+    // 読み込み失敗時はHTML内のデフォルト値をそのまま使用
+    if (statusEl) {
+      statusEl.textContent = '※ デフォルト価格を使用中（スプレッドシート未接続）';
+      statusEl.style.color = '#8b4513';
+    }
+  }
+  return false;
+}
+
+// ===== 店舗選択処理 =====
+function initStoreSelect() {
+  const sel = document.getElementById('storeName');
+  const depts = [...new Set(STORE_MASTER.map(s => s.dept))];
+  depts.forEach(dept => {
+    const grp = document.createElement('optgroup');
+    grp.label = dept;
+    STORE_MASTER.forEach((s, i) => {
+      if (s.dept !== dept) return;
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = `${s.name}　${s.uriba}`;
+      grp.appendChild(opt);
+    });
+    sel.appendChild(grp);
+  });
+}
+
+function onStoreSelect() {
+  const sel = document.getElementById('storeName');
+  const idx = parseInt(sel.value);
+  if (isNaN(idx)) {
+    document.getElementById('storeUriba').value   = '';
+    document.getElementById('storeTel').value     = '';
+    document.getElementById('storeFax').value     = '';
+    document.getElementById('storeAddress').value = '';
+    return;
+  }
+  const s = STORE_MASTER[idx];
+  document.getElementById('storeUriba').value   = s.uriba;
+  document.getElementById('storeTel').value     = s.tel;
+  document.getElementById('storeFax').value     = s.fax;
+  document.getElementById('storeAddress').value = s.address;
+}
+
+
+// ===== 発注確認書 =====
+function generateDeliveryNote(d) {
+  var now = new Date();
+  var dateStr = now.getFullYear() + '年' + (now.getMonth()+1) + '月' + now.getDate() + '日';
+  var dateNum = '' + now.getFullYear() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
+  var seq = String(Math.floor(Math.random()*900)+100);
+  var branch = d.branch || '00';
+  var dnNo = 'NF-' + branch + '-' + dateNum + '-' + seq;
+
+  var rows = '';
+  var n = 0;
+  if (d.normalItems) {
+    d.normalItems.forEach(function(p){
+      n++;
+      rows += '<tr><td class="c">' + n + '</td><td>' + p.name + '</td><td style="font-size:8pt;color:#888">' + p.jan + '</td><td class="c">' + p.qty + '</td><td class="r">' + p.price.toLocaleString() + '</td><td class="r">' + (p.price*p.qty).toLocaleString() + '</td></tr>';
+    });
+  }
+  if (d.figItems) {
+    d.figItems.forEach(function(f){
+      n++;
+      rows += '<tr><td class="c">' + n + '</td><td>' + f.name + ' (' + f.cat + ')</td><td style="font-size:8pt;color:#888">' + f.jan + '</td><td class="c">' + f.qty + '</td><td class="r">' + f.price.toLocaleString() + '</td><td class="r">' + (f.price*f.qty).toLocaleString() + '</td></tr>';
+    });
+  }
+  while (n < 8) { n++; rows += '<tr><td class="c">' + n + '</td><td></td><td></td><td></td><td></td><td></td></tr>'; }
+
+  var shipText = d.totalShipping === 0 ? '無料' : '¥' + d.totalShipping.toLocaleString();
+
+  var h = '<div class="cd-page" style="position:relative">' +
+    '<div class="cd-stamp">印</div>' +
+    '<div class="cd-title">発注確認書</div>' +
+    '<div class="cd-no">No. ' + dnNo + '　　発行日：' + dateStr + '</div>' +
+    '<div class="cd-grid">' +
+      '<div class="cd-box"><div class="cd-box-title">ご発注元</div>' +
+        '<p class="cd-name">' + d.storeName + ' 様</p>' +
+        '<p>' + d.storeAddress + '</p>' +
+        '<p>TEL：' + d.storeTel + '</p>' +
+        '<p>担当：' + d.staffName + ' 様</p>' +
+        '<p>枝番<span class="cd-branch">' + branch + '</span></p>' +
+      '</div>' +
+      '<div class="cd-box"><div class="cd-box-title">発行元</div>' +
+        '<p class="cd-name">有限会社ネイチャーフィールド</p>' +
+        '<p>大阪営業所</p>' +
+        '<p>〒590-0002 大阪府堺市堺区砂道町3-6-9-101</p>' +
+        '<p>TEL：080-1426-1757</p>' +
+        '<p>担当：横江幸嗣</p>' +
+      '</div>' +
+    '</div>' +
+    '<table class="cd-table"><thead><tr>' +
+      '<th style="width:28px">No</th><th>品名</th><th style="width:100px">JANコード</th><th style="width:40px">数量</th><th style="width:65px">単価</th><th style="width:75px">金額</th>' +
+    '</tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<div class="cd-totals"><div class="cd-total-box">' +
+      '<div class="cd-total-row"><span>小計（税別）</span><span>¥' + d.total.toLocaleString() + '</span></div>' +
+      '<div class="cd-total-row"><span>消費税（10%）</span><span>¥' + d.tax.toLocaleString() + '</span></div>' +
+      '<div class="cd-total-row"><span>送料</span><span>' + shipText + '</span></div>' +
+      '<div class="cd-total-row"><span>お支払総額</span><span>¥' + (d.inc + d.totalShipping).toLocaleString() + '</span></div>' +
+    '</div></div>' +
+    '<div class="cd-footer">' +
+      '<p>上記の通りご発注を承りました。</p>' +
+      '<p>有限会社ネイチャーフィールド　大阪営業所 / naturefieldky@gmail.com</p>' +
+    '</div>' +
+  '</div>';
+
+  document.getElementById('confirmDoc').innerHTML = h;
+  return dnNo;
+}
+
+function printDeliveryNote() {
+  var doc = document.getElementById('confirmDoc');
+  doc.style.display = 'block';
+  // 印刷後に非表示に戻す
+  setTimeout(function(){
+    window.print();
+    setTimeout(function(){ doc.style.display = 'none'; }, 500);
+  }, 200);
+}
+
+async function emailDeliveryNote(dnNo, email, storeName) {
+  var btn = event.target;
+  btn.textContent = '📨 PDF作成・送信中...';
+  btn.disabled = true;
+  try {
+    // 確認書HTMLを取得してGASに送信 → GAS側でPDF変換して添付メール
+    var confirmHtml = document.getElementById('confirmDoc').innerHTML;
+    var fd = new FormData();
+    fd.append('data', JSON.stringify({
+      action: 'sendConfirmPdf',
+      to: email,
+      cc: 'naturefieldky@gmail.com',
+      subject: '【発注確認書】' + dnNo + ' / ' + storeName,
+      body: '発注確認書 No.' + dnNo + ' の内容でご発注を承りました。\n確認書PDFを添付いたします。\nご確認をお願いいたします。\n\n有限会社ネイチャーフィールド\n横江幸嗣\nTEL：080-1426-1757',
+      htmlContent: confirmHtml,
+      fileName: '発注確認書_' + dnNo + '.pdf'
+    }));
+    await fetch(GAS_URL, { method:'POST', body:fd, mode:'no-cors' });
+    btn.textContent = '✓ PDF添付メール送信しました';
+    btn.style.background = '#5c7a3e';
+    btn.style.color = '#fff';
+    btn.style.borderColor = '#5c7a3e';
+  } catch(e) {
+    console.log('GAS送信エラー:', e);
+    btn.textContent = '✓ 送信しました（確認中）';
+    btn.style.background = '#5c7a3e';
+    btn.style.color = '#fff';
+  }
+}
+
+
+// ===== 問い合わせモーダル =====
+function openContactModal() {
+  // 発注書の店舗・名前・メールが入力済みなら自動入力
+  var sn = document.getElementById('staffName');
+  var se = document.getElementById('storeEmail');
+  var si = document.getElementById('storeName');
+  if (sn && sn.value) document.getElementById('contactName').value = sn.value;
+  if (se && se.value) document.getElementById('contactEmail').value = se.value;
+  if (si && si.selectedIndex > 0) {
+    var idx = parseInt(si.value);
+    if (!isNaN(idx)) document.getElementById('contactStore').value = 'ペットエコ' + STORE_MASTER[idx].name;
+  }
+  document.getElementById('contactOverlay').style.display = 'flex';
+}
+
+function closeContactModal() {
+  document.getElementById('contactOverlay').style.display = 'none';
+}
+
+async function sendContact() {
+  var name  = document.getElementById('contactName').value.trim();
+  var email = document.getElementById('contactEmail').value.trim();
+  var store = document.getElementById('contactStore').value.trim();
+  var body  = document.getElementById('contactBody').value.trim();
+  if (!name)  { alert('お名前を入力してください。'); return; }
+  if (!email) { alert('メールアドレスを入力してください。'); return; }
+  if (!body)  { alert('お問い合わせ内容を入力してください。'); return; }
+
+  var btn = document.getElementById('contactSendBtn');
+  btn.textContent = '送信中...';
+  btn.disabled = true;
+
+  try {
+    var fd = new FormData();
+    fd.append('data', JSON.stringify({
+      action: 'sendContactEmail',
+      name: name,
+      email: email,
+      store: store,
+      body: body
+    }));
+    await fetch(GAS_URL, { method:'POST', body:fd, mode:'no-cors' });
+    btn.textContent = '✓ 送信しました';
+    btn.style.background = '#5c7a3e';
+    setTimeout(function(){
+      closeContactModal();
+      btn.textContent = '送信する';
+      btn.style.background = '#3d4a2e';
+      btn.disabled = false;
+      document.getElementById('contactBody').value = '';
+      alert('お問い合わせを送信しました。\n返信をお待ちください。');
+    }, 1500);
+  } catch(e) {
+    btn.textContent = '送信する';
+    btn.disabled = false;
+    alert('送信に失敗しました。お手数ですが naturefieldky@gmail.com まで直接ご連絡ください。');
+  }
+}
+
+// ===== 初期化 =====
+initStoreSelect();
+restoreStoreInfo();
+// 価格マスタ読み込み（失敗してもrenderProductsは必ず実行）
+(async () => {
+  try { await loadPriceMaster(); } catch(e) { console.warn('価格マスタ読み込みスキップ:', e); }
+  renderProducts();
+  updateSummary();
+})();
+</script>
+
+<!-- FOOTER -->
+<div style="background:#2d3a20;color:#fff;padding:20px 32px;margin-top:80px;font-size:0.82rem;line-height:1.8;">
+  <div style="max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:300;letter-spacing:0.15em;margin-bottom:4px;">UNKNOWN BOTANICAL</div>
+      <div style="opacity:0.75;">有限会社ネイチャーフィールド　大阪営業所</div>
+      <div style="opacity:0.75;">〒590-0002 大阪府堺市堺区砂道町3-6-9-101</div>
+      <div style="opacity:0.75;">担当：横江幸嗣 / TEL：080-1426-1757</div>
+    </div>
+    <button onclick="openContactModal()" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.4);color:#fff;padding:10px 22px;border-radius:3px;font-family:inherit;font-size:0.85rem;font-weight:500;letter-spacing:0.05em;cursor:pointer;white-space:nowrap;">
+      ✉ お問い合わせ
+    </button>
+  </div>
+</div>
+
+<div id="confirmDoc"></div>
+
+<!-- 問い合わせモーダル -->
+<div id="contactOverlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:300;display:none;align-items:center;justify-content:center;">
+  <div style="background:#fff;width:500px;max-width:92vw;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,0.3);overflow:hidden;">
+    <div style="background:#3d4a2e;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="margin:0;font-size:0.9rem;font-weight:400;letter-spacing:0.08em;">お問い合わせ</h3>
+      <button onclick="closeContactModal()" style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;opacity:0.7;">✕</button>
+    </div>
+    <div style="padding:20px;">
+      <div style="margin-bottom:14px;">
+        <label style="font-size:0.75rem;color:#6b6558;display:block;margin-bottom:4px;">お名前 <span style="color:#c00">*</span></label>
+        <input id="contactName" type="text" placeholder="ご担当者名" style="width:100%;padding:8px 10px;border:1px solid #ddd8ce;border-radius:2px;font-family:inherit;font-size:0.85rem;box-sizing:border-box;">
+      </div>
+      <div style="margin-bottom:14px;">
+        <label style="font-size:0.75rem;color:#6b6558;display:block;margin-bottom:4px;">メールアドレス <span style="color:#c00">*</span></label>
+        <input id="contactEmail" type="email" placeholder="返信先メールアドレス" style="width:100%;padding:8px 10px;border:1px solid #ddd8ce;border-radius:2px;font-family:inherit;font-size:0.85rem;box-sizing:border-box;">
+      </div>
+      <div style="margin-bottom:14px;">
+        <label style="font-size:0.75rem;color:#6b6558;display:block;margin-bottom:4px;">店舗名</label>
+        <input id="contactStore" type="text" placeholder="ペットエコ○○店（任意）" style="width:100%;padding:8px 10px;border:1px solid #ddd8ce;border-radius:2px;font-family:inherit;font-size:0.85rem;box-sizing:border-box;">
+      </div>
+      <div style="margin-bottom:18px;">
+        <label style="font-size:0.75rem;color:#6b6558;display:block;margin-bottom:4px;">お問い合わせ内容 <span style="color:#c00">*</span></label>
+        <textarea id="contactBody" rows="5" placeholder="ご質問・ご要望をご記入ください" style="width:100%;padding:8px 10px;border:1px solid #ddd8ce;border-radius:2px;font-family:inherit;font-size:0.85rem;resize:vertical;box-sizing:border-box;"></textarea>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button onclick="closeContactModal()" style="flex:1;background:#f5f2ec;border:1px solid #ddd8ce;color:#6b6558;padding:11px;font-family:inherit;font-size:0.85rem;cursor:pointer;border-radius:2px;">キャンセル</button>
+        <button id="contactSendBtn" onclick="sendContact()" style="flex:2;background:#3d4a2e;color:#fff;border:none;padding:11px;font-family:inherit;font-size:0.88rem;cursor:pointer;border-radius:2px;">送信する</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
